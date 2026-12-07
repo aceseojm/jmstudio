@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#07070b" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HM68NQ04LQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HM68NQ04LQ');
+</script>
+<title>홈페이지 속도 점검하기: PageSpeed Insights 읽는 법 | Deep AI — JM Studio</title>
+<meta name="description" content="구글 PageSpeed Insights로 홈페이지 속도를 점검하는 법을 정리했습니다. 실제 사용자 기록과 모의 측정의 차이, 핵심 웹 지표 LCP·INP·CLS 기준값, 성능 점수 보는 법, 작은 홈페이지에서 자주 나오는 원인과 고치는 법, 점검 주기까지 담았습니다." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://www.thejmstudio.co.kr/deep-ai/pagespeed-insights-guide.html" />
+<link rel="alternate" type="application/rss+xml" title="Deep AI — JM Studio" href="https://www.thejmstudio.co.kr/deep-ai/rss.xml" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="JM Studio" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="홈페이지 속도 점검하기: PageSpeed Insights 읽는 법 | Deep AI" />
+<meta property="og:description" content="LCP 2.5초, INP 200밀리초, CLS 0.1. PageSpeed Insights 결과 화면을 어디부터 읽을지 정리했습니다." />
+<meta property="og:url" content="https://www.thejmstudio.co.kr/deep-ai/pagespeed-insights-guide.html" />
+<meta property="og:image" content="https://www.thejmstudio.co.kr/og-deepai.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="article:published_time" content="2026-12-12" />
+<meta property="article:section" content="Deep AI" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="홈페이지 속도 점검하기: PageSpeed Insights 읽는 법 | Deep AI" />
+<meta name="twitter:description" content="LCP 2.5초, INP 200밀리초, CLS 0.1. PageSpeed Insights 결과 화면을 어디부터 읽을지 정리했습니다." />
+<meta name="twitter:image" content="https://www.thejmstudio.co.kr/og-deepai.jpg" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "@id": "https://www.thejmstudio.co.kr/deep-ai/pagespeed-insights-guide.html#post",
+   "headline": "홈페이지 속도 점검하기: PageSpeed Insights 읽는 법",
+   "description": "PageSpeed Insights의 실제 사용자 기록(CrUX)과 모의 측정(Lighthouse) 구분, 핵심 웹 지표 기준값, 성능 점수 구간, 자주 나오는 속도 저하 원인과 개선 방법을 정리한 도입 가이드",
+   "datePublished": "2026-12-12",
+   "dateModified": "2026-12-12",
+   "inLanguage": "ko-KR",
+   "url": "https://www.thejmstudio.co.kr/deep-ai/pagespeed-insights-guide.html",
+   "mainEntityOfPage": "https://www.thejmstudio.co.kr/deep-ai/pagespeed-insights-guide.html",
+   "image": "https://www.thejmstudio.co.kr/og-deepai.jpg",
+   "keywords": [
+    "PageSpeed Insights",
+    "홈페이지 속도",
+    "핵심 웹 지표",
+    "Core Web Vitals",
+    "LCP",
+    "INP",
+    "CLS",
+    "Lighthouse"
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "JM Studio",
+    "url": "https://www.thejmstudio.co.kr/"
+   },
+   "publisher": {
+    "@id": "https://www.thejmstudio.co.kr/#studio"
+   },
+   "isPartOf": {
+    "@id": "https://www.thejmstudio.co.kr/deep-ai/#blog"
+   },
+   "citation": [
+    "https://developers.google.com/speed/docs/insights/v5/about",
+    "https://developers.google.com/search/docs/appearance/core-web-vitals",
+    "https://developers.google.com/search/docs/appearance/page-experience",
+    "https://developers.google.com/search/docs/appearance/google-images"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "홈",
+     "item": "https://www.thejmstudio.co.kr/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Deep AI",
+     "item": "https://www.thejmstudio.co.kr/deep-ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "홈페이지 속도 점검하기: PageSpeed Insights 읽는 법",
+     "item": "https://www.thejmstudio.co.kr/deep-ai/pagespeed-insights-guide.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "실제 사용자 기록 칸이 비어 있어요. 문제가 있는 건가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "아닙니다. 실제 기록은 크롬 사용자 경험 보고서에 충분한 방문 데이터가 쌓여야 나옵니다. 새로 만든 페이지나 방문자가 적은 작은 홈페이지는 비어 있는 경우가 흔합니다. 이때는 아래쪽 모의 측정 결과를 기준으로 개선하면 됩니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "측정할 때마다 점수가 달라요. 어떤 걸 믿어야 하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "모의 측정은 측정 서버와 네트워크 상황에 따라 몇 점씩 오르내립니다. 한 번의 점수보다 두세 번 측정한 흐름을 보고, 무엇을 바꾼 전후를 비교할 때도 여러 번 측정해 평균적인 값을 보세요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "점수가 낮으면 검색 순위가 떨어지나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "속도만으로 순위가 정해지지는 않습니다. 구글은 페이지 경험이 다소 부족해도 가장 관련성 높은 콘텐츠를 보여 준다고 설명합니다. 다만 비슷한 내용의 페이지가 많을 때는 좋은 페이지 경험이 도움이 될 수 있고, 무엇보다 느린 페이지는 방문자가 먼저 떠납니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "홈페이지 제작 도구(빌더)로 만든 사이트도 고칠 수 있나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "이미지 크기 줄이기, 쓰지 않는 위젯과 앱 정리, 첫 화면 영상 바꾸기처럼 내용 쪽에서 할 수 있는 일은 대부분 가능합니다. 다만 도구 자체의 기본 코드가 무거운 경우에는 한계가 있어, 그때는 구조를 바꾸는 리뉴얼을 함께 검토합니다."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" />
+<link rel="stylesheet" href="/deep-ai/blog.css" />
+</head>
+<body data-style="ribbon" data-theme="dark">
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="/" class="brand"><span class="mark">jm</span><span>JM&nbsp;Studio</span></a>
+    <nav class="nav-links">
+      <a href="/#services">서비스</a>
+      <a href="/artist-website.html">예술인</a>
+      <a href="/ai-automation.html">AI 자동화</a>
+      <a href="/work.html">작업</a>
+      <a href="/pricing.html">패키지</a>
+      <a href="/deep-ai/" aria-current="page">Deep AI</a>
+      <a href="/#contact" class="nav-cta">프로젝트 문의</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article class="post">
+  <header class="p-head">
+    <nav class="crumb" aria-label="경로"><a href="/">홈</a><span>/</span><a href="/deep-ai/">Deep AI</a></nav>
+    <h1>홈페이지 속도 점검하기: PageSpeed Insights 읽는 법</h1>
+    <p class="dek">“우리 홈페이지 느린가요?”라는 질문에 감으로 답할 필요는 없습니다. 구글의 무료 도구 PageSpeed Insights에 주소를 넣으면 몇십 초 만에 결과가 나옵니다. 문제는 숫자와 영어가 가득한 결과 화면입니다. 어디부터 보고, 무엇을 고치면 되는지 정리했습니다.</p>
+    <div class="p-meta"><strong>JM Studio</strong><time datetime="2026-12-12">2026년 12월 12일</time><span>읽는 시간 8분</span><span class="chip">도입 가이드</span></div>
+  </header>
+
+  <div class="prose">
+    <aside class="summary">
+      <span class="eyebrow">세 줄 요약</span>
+      <ul>
+        <li>결과 화면 위쪽은 <strong>실제 방문자 기록</strong>(지난 28일), 아래쪽은 <strong>모의 측정</strong>입니다. 둘의 숫자가 달라도 이상한 일이 아닙니다.</li>
+        <li>먼저 볼 것은 세 가지 지표입니다. <strong>LCP 2.5초 이하, INP 200밀리초 이하, CLS 0.1 이하</strong>면 “좋음”입니다.</li>
+        <li>작은 홈페이지에서 가장 흔한 원인은 <strong>너무 큰 이미지</strong>입니다. 점수 100점보다 휴대폰에서 빨리 보이는 것이 목표입니다.</li>
+      </ul>
+    </aside>
+
+    <nav class="toc" aria-label="목차">
+      <p>목차</p>
+      <ol>
+        <li><a href="#why">속도는 왜 점검해야 할까</a></li>
+        <li><a href="#how">PageSpeed Insights 사용법</a></li>
+        <li><a href="#two">결과 화면의 두 부분: 실제 기록과 모의 측정</a></li>
+        <li><a href="#cwv">세 가지 핵심 지표 읽기</a></li>
+        <li><a href="#score">성능 점수는 어떻게 볼까</a></li>
+        <li><a href="#fix">자주 나오는 원인과 고치는 법</a></li>
+        <li><a href="#routine">언제, 얼마나 자주 점검할까</a></li>
+        <li><a href="#check">체크리스트</a></li>
+        <li><a href="#faq">자주 묻는 질문</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="why">속도는 왜 점검해야 할까</h2>
+    <p>방문자는 기다려 주지 않습니다. 특히 휴대폰으로 이동 중에 들어온 사람은 첫 화면이 늦게 뜨면 그냥 뒤로 갑니다. 문의 버튼을 누르기도 전에 떠나는 셈입니다.</p>
+    <p>검색에도 관련이 있습니다. 구글 검색 센터는 좋은 핵심 웹 지표(Core Web Vitals)를 갖추라고 권하며, 이것이 구글의 순위 시스템이 보상하려는 방향과 맞닿아 있다고 설명합니다. 동시에 <strong>페이지 경험이 조금 부족해도 가장 관련성 높은 콘텐츠를 보여 준다</strong>고도 밝힙니다. 속도만으로 순위가 정해지지는 않지만, 비슷한 내용끼리라면 빠르고 쾌적한 쪽이 유리할 수 있다는 뜻입니다.</p>
+    <div class="callout"><p><strong>한 줄 정리:</strong> 속도 점검의 목적은 점수가 아니라 <strong>방문자가 기다리다 떠나지 않게 하는 것</strong>입니다. 검색에서의 이점은 덤입니다.</p></div>
+
+    <h2 id="how">PageSpeed Insights 사용법</h2>
+    <p>사용법은 간단합니다.</p>
+    <ol>
+      <li>pagespeed.web.dev에 들어갑니다. 로그인은 필요 없습니다.</li>
+      <li>점검할 페이지 주소를 넣고 분석을 누릅니다. 첫 페이지뿐 아니라 <strong>방문자가 많이 들어오는 페이지</strong>(서비스 소개, 예약, 블로그 글)도 따로 넣어 보세요.</li>
+      <li>결과에서 <strong>휴대전화</strong>와 <strong>데스크톱</strong> 탭을 각각 확인합니다. 대부분 휴대전화 쪽 결과가 더 낮게 나오고, 방문자도 휴대폰이 많은 경우가 흔하니 휴대전화 결과를 먼저 봅니다.</li>
+    </ol>
+
+    <h2 id="two">결과 화면의 두 부분: 실제 기록과 모의 측정</h2>
+    <p>결과 화면은 크게 두 부분입니다. 이 차이를 모르면 숫자가 왜 다르게 나오는지 헷갈립니다.</p>
+    <figure class="fig">
+      <div class="fig-box">
+        <svg viewBox="0 0 640 360" role="img" aria-label="PageSpeed Insights 결과 화면은 위쪽의 실제 사용자 기록과 아래쪽의 모의 측정으로 나뉜다. 실제 기록은 크롬 사용자 경험 보고서에서 지난 28일 동안 실제 방문자가 겪은 속도를 모은 것이고, 핵심 웹 지표 통과 여부를 판단한다. 모의 측정은 라이트하우스가 정해진 기기와 네트워크 조건에서 한 번 불러 본 결과이고, 성능 점수와 개선 제안을 보여 준다." font-family="Pretendard, system-ui, sans-serif">
+          <text x="320" y="30" text-anchor="middle" fill="#bcb8c9" font-size="13" letter-spacing="1">PageSpeed Insights 결과 화면</text>
+          <rect x="60" y="50" width="520" height="130" rx="14" fill="rgba(255,58,82,.08)" stroke="#ff3a52"/>
+          <text x="84" y="80" fill="#efedf5" font-size="16" font-weight="700">① 실제 사용자 기록</text>
+          <text x="84" y="104" fill="#bcb8c9" font-size="13">크롬 사용자 경험 보고서(CrUX) · 지난 28일 동안 실제 방문자</text>
+          <rect x="84" y="120" width="150" height="40" rx="8" fill="rgba(239,237,245,.05)" stroke="rgba(239,237,245,.3)"/>
+          <text x="159" y="145" text-anchor="middle" fill="#efedf5" font-size="13">LCP · INP · CLS</text>
+          <rect x="248" y="120" width="190" height="40" rx="8" fill="rgba(255,58,82,.12)" stroke="#ff3a52"/>
+          <text x="343" y="145" text-anchor="middle" fill="#efedf5" font-size="13" font-weight="600">핵심 웹 지표 통과 여부</text>
+          <text x="510" y="145" text-anchor="middle" fill="#ff3a52" font-size="12">방문자가 겪은 속도</text>
+          <rect x="60" y="200" width="520" height="130" rx="14" fill="rgba(164,135,255,.08)" stroke="#a487ff"/>
+          <text x="84" y="230" fill="#efedf5" font-size="16" font-weight="700">② 모의 측정</text>
+          <text x="84" y="254" fill="#bcb8c9" font-size="13">Lighthouse · 정해진 기기와 네트워크에서 한 번 불러 봄</text>
+          <rect x="84" y="270" width="150" height="40" rx="8" fill="rgba(164,135,255,.14)" stroke="#a487ff"/>
+          <text x="159" y="295" text-anchor="middle" fill="#efedf5" font-size="13" font-weight="600">성능 점수 0~100</text>
+          <rect x="248" y="270" width="190" height="40" rx="8" fill="rgba(239,237,245,.05)" stroke="rgba(239,237,245,.3)"/>
+          <text x="343" y="295" text-anchor="middle" fill="#efedf5" font-size="13">진단 · 개선 제안</text>
+          <text x="510" y="295" text-anchor="middle" fill="#a487ff" font-size="12">원인을 찾는 단서</text>
+        </svg>
+      </div>
+      <figcaption>위쪽은 “실제로 어땠는지”, 아래쪽은 “왜 그런지”를 알려 줍니다. 방문자가 적은 사이트는 위쪽이 비어 있고 아래쪽만 나올 수 있습니다.</figcaption>
+    </figure>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col">구분</th><th scope="col">실제 사용자 기록</th><th scope="col">모의 측정</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">데이터 출처</th><td>크롬 사용자 경험 보고서(CrUX)</td><td>Lighthouse</td></tr>
+          <tr><th scope="row">측정 방식</th><td>지난 28일 동안 실제 방문자가 겪은 속도</td><td>정해진 기기와 네트워크 조건에서 한 번 불러 본 결과</td></tr>
+          <tr><th scope="row">알 수 있는 것</th><td>핵심 웹 지표 통과 여부</td><td>성능 점수, 무엇이 느리게 하는지와 개선 제안</td></tr>
+          <tr><th scope="row">주의할 점</th><td>방문자가 적거나 새 페이지면 데이터가 없을 수 있음</td><td>측정할 때마다 점수가 조금씩 달라짐</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>PageSpeed Insights 안내 문서에 따르면 페이지 단위 데이터가 부족하면 <strong>사이트 전체(출처) 단위 데이터</strong>로 대신 보여 주고, 그것마저 부족하면 실제 기록 칸이 비어 있습니다. 작은 홈페이지라면 흔한 일이니 걱정하지 않아도 됩니다. 이때는 모의 측정 결과를 기준으로 개선하면 됩니다.</p>
+
+    <h2 id="cwv">세 가지 핵심 지표 읽기</h2>
+    <p>핵심 웹 지표(Core Web Vitals)는 세 가지입니다. 이름은 어렵지만 각각 하나의 질문에 답합니다.</p>
+    <div class="defs">
+      <div class="def a"><span class="ic">1</span><div><h3>LCP: 화면이 언제 보이나</h3><p>페이지에서 가장 큰 이미지나 글 덩어리가 화면에 나타나기까지 걸린 시간입니다. 방문자가 “떴다”고 느끼는 순간에 가깝습니다. 첫 화면의 큰 사진이 무거우면 이 숫자가 커집니다.</p></div></div>
+      <div class="def a"><span class="ic">2</span><div><h3>INP: 누르면 바로 반응하나</h3><p>메뉴나 버튼을 누른 뒤 화면이 반응하기까지 걸리는 시간입니다. 눌렀는데 한참 뒤에 메뉴가 열리면 이 숫자가 나쁩니다. 무거운 스크립트나 외부 위젯이 많을 때 자주 생깁니다.</p></div></div>
+      <div class="def a"><span class="ic">3</span><div><h3>CLS: 화면이 흔들리지 않나</h3><p>읽는 도중 이미지나 광고가 늦게 끼어들어 글이 아래로 밀리는 정도입니다. 버튼을 누르려는 순간 화면이 밀려 엉뚱한 곳을 누르게 되는 경험이 여기에 해당합니다.</p></div></div>
+    </div>
+    <p>PageSpeed Insights는 다음 기준으로 좋음, 개선 필요, 나쁨을 나눕니다. 실제 기록에서는 방문자 75%가 겪은 값(75번째 백분위수)을 기준으로 판정하고, <strong>세 지표가 모두 “좋음”이면 핵심 웹 지표 평가를 통과</strong>합니다.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col">지표</th><th scope="col">좋음</th><th scope="col">개선 필요</th><th scope="col">나쁨</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">LCP (화면 표시)</th><td>2.5초 이하</td><td>2.5초 초과 ~ 4초</td><td>4초 초과</td></tr>
+          <tr><th scope="row">INP (반응 속도)</th><td>200밀리초 이하</td><td>200밀리초 초과 ~ 500밀리초</td><td>500밀리초 초과</td></tr>
+          <tr><th scope="row">CLS (화면 흔들림)</th><td>0.1 이하</td><td>0.1 초과 ~ 0.25</td><td>0.25 초과</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>INP는 실제 방문자가 화면을 누를 때 생기는 값이라 모의 측정에서는 나오지 않습니다. 모의 측정에서는 비슷한 문제를 보여 주는 <strong>총 차단 시간(TBT)</strong>을 대신 참고합니다.</p>
+
+    <h2 id="score">성능 점수는 어떻게 볼까</h2>
+    <p>모의 측정 위쪽의 큰 원 안 숫자가 성능 점수입니다. 안내 문서 기준으로 <strong>90점 이상은 좋음, 50~89점은 개선 필요, 50점 미만은 나쁨</strong>입니다.</p>
+    <ul>
+      <li><strong>점수는 매번 조금씩 다릅니다.</strong> 측정 서버와 네트워크 상황에 따라 몇 점씩 오르내리니, 한 번의 숫자보다 두세 번 측정한 흐름을 봅니다.</li>
+      <li><strong>휴대전화 점수가 낮게 나오는 것이 보통입니다.</strong> 모의 측정은 휴대전화를 느린 모바일 네트워크 조건으로 흉내 내기 때문입니다.</li>
+      <li><strong>100점이 목표가 아닙니다.</strong> 90점을 넘기려고 꼭 필요한 예약 위젯이나 영상까지 빼는 것은 본말전도입니다. 실제 기록의 세 지표가 “좋음”이라면 충분히 괜찮은 상태입니다.</li>
+    </ul>
+
+    <h2 id="fix">자주 나오는 원인과 고치는 법</h2>
+    <p>결과 아래쪽의 진단 항목에는 영어 제목이 길게 나옵니다. 작은 홈페이지에서 자주 보이는 원인은 대부분 다음 몇 가지로 모입니다.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col">자주 보이는 원인</th><th scope="col">영향</th><th scope="col">고치는 법</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">너무 큰 이미지</th><td>LCP</td><td>화면에 보이는 크기에 맞게 줄이고 WebP 같은 가벼운 형식으로 저장. 카메라 원본을 그대로 올리지 않기</td></tr>
+          <tr><th scope="row">첫 화면 배경 영상·슬라이드</th><td>LCP</td><td>첫 화면은 사진 한 장으로 바꾸거나 영상을 짧고 가볍게</td></tr>
+          <tr><th scope="row">크기를 정하지 않은 이미지·광고·배너</th><td>CLS</td><td>이미지에 가로·세로 크기 지정, 늦게 뜨는 배너 자리를 미리 확보</td></tr>
+          <tr><th scope="row">외부 위젯·추적 코드가 많음</th><td>INP, LCP</td><td>쓰지 않는 채팅 위젯, 분석 도구, SNS 피드 정리</td></tr>
+          <tr><th scope="row">무거운 테마·플러그인</th><td>세 지표 모두</td><td>쓰지 않는 플러그인 끄기, 필요하면 구조 자체를 가볍게 바꾸는 리뉴얼 검토</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>이미지는 가장 먼저 손볼 곳입니다. 구글 검색 센터도 이미지가 페이지 크기에서 가장 큰 비중을 차지하는 경우가 많다고 설명합니다. 사진이 많은 포트폴리오 사이트라면 특히 그렇습니다. 사진을 올릴 때의 요령은 <a href="/deep-ai/artist-portfolio-website.html">예술인 포트폴리오 홈페이지 글</a>에도 정리했습니다.</p>
+    <p>플러그인을 정리해도 느리다면 홈페이지 구조의 문제일 수 있습니다. <a href="/deep-ai/website-renewal-signs.html">홈페이지 리뉴얼이 필요하다는 신호</a>와 함께 보세요.</p>
+
+    <h2 id="routine">언제, 얼마나 자주 점검할까</h2>
+    <ul>
+      <li><strong>큰 변경 직후:</strong> 첫 화면 사진을 바꾸거나 위젯·플러그인을 추가했을 때 바로 측정합니다.</li>
+      <li><strong>한 달에 한 번:</strong> 주요 페이지 서너 개를 측정해 점수와 세 지표를 기록해 둡니다. 숫자가 갑자기 나빠졌다면 그 사이에 바뀐 것을 찾습니다.</li>
+      <li><strong>서치 콘솔과 함께:</strong> <a href="/deep-ai/google-search-console.html">구글 서치 콘솔</a>에는 실제 방문자 데이터를 바탕으로 사이트 전체의 핵심 웹 지표 보고서가 있습니다. 페이지 하나씩 넣어 보는 PageSpeed Insights와 달리 문제 있는 페이지를 묶어서 보여 줍니다.</li>
+    </ul>
+
+    <h2 id="check">체크리스트</h2>
+    <ul class="checklist">
+      <li>첫 페이지와 방문자가 많은 페이지를 각각 측정했다</li>
+      <li>휴대전화 결과를 먼저 확인했다</li>
+      <li>실제 사용자 기록이 있다면 LCP, INP, CLS가 모두 “좋음”인지 봤다</li>
+      <li>모의 측정 점수는 두세 번 측정한 흐름으로 판단했다</li>
+      <li>첫 화면의 큰 이미지·영상 용량을 확인했다</li>
+      <li>이미지에 크기가 지정되어 있어 화면이 밀리지 않는다</li>
+      <li>쓰지 않는 위젯, 추적 코드, 플러그인을 정리했다</li>
+      <li>측정 결과를 날짜와 함께 기록해 두었다</li>
+    </ul>
+
+    <h2 id="faq">자주 묻는 질문</h2>
+    <div class="p-faq">
+      <details><summary>실제 사용자 기록 칸이 비어 있어요. 문제가 있는 건가요?</summary><p>아닙니다. 실제 기록은 크롬 사용자 경험 보고서에 충분한 방문 데이터가 쌓여야 나옵니다. 새로 만든 페이지나 방문자가 적은 작은 홈페이지는 비어 있는 경우가 흔합니다. 이때는 아래쪽 모의 측정 결과를 기준으로 개선하면 됩니다.</p></details>
+      <details><summary>측정할 때마다 점수가 달라요. 어떤 걸 믿어야 하나요?</summary><p>모의 측정은 측정 서버와 네트워크 상황에 따라 몇 점씩 오르내립니다. 한 번의 점수보다 두세 번 측정한 흐름을 보고, 무엇을 바꾼 전후를 비교할 때도 여러 번 측정해 평균적인 값을 보세요.</p></details>
+      <details><summary>점수가 낮으면 검색 순위가 떨어지나요?</summary><p>속도만으로 순위가 정해지지는 않습니다. 구글은 페이지 경험이 다소 부족해도 가장 관련성 높은 콘텐츠를 보여 준다고 설명합니다. 다만 비슷한 내용의 페이지가 많을 때는 좋은 페이지 경험이 도움이 될 수 있고, 무엇보다 느린 페이지는 방문자가 먼저 떠납니다.</p></details>
+      <details><summary>홈페이지 제작 도구(빌더)로 만든 사이트도 고칠 수 있나요?</summary><p>이미지 크기 줄이기, 쓰지 않는 위젯과 앱 정리, 첫 화면 영상 바꾸기처럼 내용 쪽에서 할 수 있는 일은 대부분 가능합니다. 다만 도구 자체의 기본 코드가 무거운 경우에는 한계가 있어, 그때는 구조를 바꾸는 리뉴얼을 함께 검토합니다.</p></details>
+    </div>
+
+    <aside class="p-cta">
+      <h2>홈페이지 속도, 함께 점검해 볼까요</h2>
+      <p>점검 결과를 보고도 무엇부터 고쳐야 할지 모르겠다면 주소를 알려 주세요. 원인과 고칠 순서를 함께 살펴봐 드립니다.</p>
+      <div class="row">
+        <a class="btn primary" href="/#contact">프로젝트 문의</a>
+        <a class="btn" href="/deep-ai/website-renewal-signs.html">리뉴얼 신호 보기</a>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="p-nav" aria-label="글 이동"><a href="/deep-ai/artist-portfolio-website.html">← 이전 글: 예술인 포트폴리오 홈페이지에 꼭 넣을 것</a><a href="/deep-ai/">글 목록 →</a></nav>
+</article>
+</main>
+
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <span class="small">© 2026 JM Studio — 예술인·비즈니스를 위한 웹사이트 제작 · 브랜딩 · AI 자동화</span>
+    <div class="foot-links">
+      <a href="/#services">서비스</a>
+      <a href="/work.html">작업</a>
+      <a href="/pricing.html">패키지</a>
+      <a href="/ai-automation.html">AI 자동화</a>
+      <a href="/deep-ai/">Deep AI</a>
+      <a href="/#contact">문의</a>
+    </div>
+  </div>
+</footer>
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+document.addEventListener('click',(e)=>{const a=e.target.closest('a');if(!a||!window.gtag)return;if(a.getAttribute('href')==='/#contact')gtag('event','blog_cta_click',{page:'deep-ai/pagespeed-insights-guide'});});
+</script>
+</body>
+</html>

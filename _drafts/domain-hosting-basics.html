@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#07070b" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HM68NQ04LQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HM68NQ04LQ');
+</script>
+<title>도메인과 호스팅이란? 처음 홈페이지 만들 때 알아야 할 것 | Deep AI — JM Studio</title>
+<meta name="description" content="도메인은 주소, 호스팅은 홈페이지 파일이 놓인 건물, DNS는 둘을 잇는 주소록입니다. 주소창에 입력하면 일어나는 일, .com·.kr·.co.kr·.or.kr 등록 자격, 호스팅의 세 가지 형태, HTTPS, 만료·메일 끊김·명의 같은 운영 사고와 점검 목록을 정리했습니다." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://www.thejmstudio.co.kr/deep-ai/domain-hosting-basics.html" />
+<link rel="alternate" type="application/rss+xml" title="Deep AI — JM Studio" href="https://www.thejmstudio.co.kr/deep-ai/rss.xml" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="JM Studio" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="도메인과 호스팅이란? | Deep AI" />
+<meta property="og:description" content="도메인·DNS·호스팅·SSL이 무엇이고 어떻게 이어지는지, 운영하다 사고 나는 지점까지 정리했습니다." />
+<meta property="og:url" content="https://www.thejmstudio.co.kr/deep-ai/domain-hosting-basics.html" />
+<meta property="og:image" content="https://www.thejmstudio.co.kr/og-deepai.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="article:published_time" content="2026-12-07" />
+<meta property="article:section" content="Deep AI" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="도메인과 호스팅이란? | Deep AI" />
+<meta name="twitter:description" content="도메인·DNS·호스팅·SSL이 무엇이고 어떻게 이어지는지, 운영하다 사고 나는 지점까지 정리했습니다." />
+<meta name="twitter:image" content="https://www.thejmstudio.co.kr/og-deepai.jpg" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "@id": "https://www.thejmstudio.co.kr/deep-ai/domain-hosting-basics.html#post",
+   "headline": "도메인과 호스팅이란? 처음 홈페이지 만들 때 알아야 할 것",
+   "description": "도메인, DNS, 호스팅, SSL 인증서의 뜻과 연결 방식, 도메인 종류별 등록 자격, 호스팅 형태 비교, 도메인 만료와 이전 시 주의점을 정리한 글",
+   "datePublished": "2026-12-07",
+   "dateModified": "2026-12-07",
+   "inLanguage": "ko-KR",
+   "url": "https://www.thejmstudio.co.kr/deep-ai/domain-hosting-basics.html",
+   "mainEntityOfPage": "https://www.thejmstudio.co.kr/deep-ai/domain-hosting-basics.html",
+   "image": "https://www.thejmstudio.co.kr/og-deepai.jpg",
+   "keywords": [
+    "도메인",
+    "호스팅",
+    "DNS",
+    "네임서버",
+    "SSL 인증서",
+    "HTTPS",
+    "도메인 만료",
+    "홈페이지 제작"
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "JM Studio",
+    "url": "https://www.thejmstudio.co.kr/"
+   },
+   "publisher": {
+    "@id": "https://www.thejmstudio.co.kr/#studio"
+   },
+   "isPartOf": {
+    "@id": "https://www.thejmstudio.co.kr/deep-ai/#blog"
+   },
+   "citation": [
+    "https://krnic.or.kr/jsp/resources/domainInfo/krDomainInfo.jsp",
+    "https://krnic.or.kr/jsp/business/management/domain/transInfo.jsp",
+    "https://www.icann.org/resources/pages/errp-2013-02-28-en",
+    "https://vercel.com/docs/domains/working-with-domains/add-a-domain",
+    "https://blog.chromium.org/2018/02/a-secure-web-is-here-to-stay.html",
+    "https://letsencrypt.org/about/"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "홈",
+     "item": "https://www.thejmstudio.co.kr/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Deep AI",
+     "item": "https://www.thejmstudio.co.kr/deep-ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "도메인과 호스팅이란? 처음 홈페이지 만들 때 알아야 할 것",
+     "item": "https://www.thejmstudio.co.kr/deep-ai/domain-hosting-basics.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "도메인만 사면 홈페이지가 생기나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "아닙니다. 도메인은 주소일 뿐이고, 홈페이지 파일이 놓일 호스팅이 따로 있어야 합니다. 홈페이지 빌더를 쓰면 호스팅이 포함되어 있어서 도메인을 연결하기만 하면 됩니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "호스팅 업체를 바꾸면 도메인도 바꿔야 하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "바꾸지 않아도 됩니다. 도메인과 호스팅은 따로 관리되므로, DNS에서 홈페이지를 가리키는 기록만 새 호스팅으로 바꾸면 같은 주소를 계속 쓸 수 있습니다. 네임서버를 통째로 옮긴다면 메일용 MX 레코드도 함께 옮겨야 합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "도메인 메일(info@우리도메인)은 어떻게 만드나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "도메인 메일을 제공하는 메일 서비스에 가입한 뒤, 그 서비스가 알려 주는 MX 레코드를 도메인의 DNS에 적으면 됩니다. 홈페이지 호스팅과 메일 서비스는 서로 다른 회사여도 괜찮습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "DNS를 바꿨는데 왜 바로 반영되지 않나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "DNS 기록은 전 세계 여러 곳에 잠시 저장되어 쓰이기 때문에, 바뀐 내용이 퍼지는 데 시간이 걸립니다. 기록 한 줄을 고치면 보통 몇 분에서 몇 시간, 네임서버를 바꾸면 하루 정도 걸릴 수 있습니다."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" />
+<link rel="stylesheet" href="/deep-ai/blog.css" />
+</head>
+<body data-style="ribbon" data-theme="dark">
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="/" class="brand"><span class="mark">jm</span><span>JM&nbsp;Studio</span></a>
+    <nav class="nav-links">
+      <a href="/#services">서비스</a>
+      <a href="/artist-website.html">예술인</a>
+      <a href="/ai-automation.html">AI 자동화</a>
+      <a href="/work.html">작업</a>
+      <a href="/pricing.html">패키지</a>
+      <a href="/deep-ai/" aria-current="page">Deep AI</a>
+      <a href="/#contact" class="nav-cta">프로젝트 문의</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article class="post">
+  <header class="p-head">
+    <nav class="crumb" aria-label="경로"><a href="/">홈</a><span>/</span><a href="/deep-ai/">Deep AI</a></nav>
+    <h1>도메인과 호스팅이란? 처음 홈페이지 만들 때 알아야 할 것</h1>
+    <p class="dek">홈페이지를 처음 만들 때 가장 먼저 듣는 말이 도메인과 호스팅입니다. 둘 다 매년 갱신하는 것이라 비슷해 보이지만 하는 일은 전혀 다릅니다. 무엇이 무엇인지, 어떻게 이어지는지, 운영하다가 어디서 사고가 나는지 정리했습니다.</p>
+    <div class="p-meta"><strong>JM Studio</strong><time datetime="2026-12-07">2026년 12월 7일</time><span>읽는 시간 8분</span><span class="chip">개념 정리</span></div>
+  </header>
+
+  <div class="prose">
+    <aside class="summary">
+      <span class="eyebrow">세 줄 요약</span>
+      <ul>
+        <li><strong>도메인</strong>은 주소, <strong>호스팅</strong>은 홈페이지 파일이 놓인 건물입니다. 둘을 이어 주는 주소록이 <strong>DNS</strong>입니다.</li>
+        <li>도메인과 호스팅은 <strong>서로 다른 회사에서 따로 쓸 수 있습니다.</strong> 호스팅을 옮겨도 주소는 그대로 둘 수 있습니다.</li>
+        <li>운영 중 사고는 대개 <strong>만료, 메일 설정 누락, 명의 문제</strong>에서 납니다. 갱신 알림을 받을 이메일과 명의부터 확인하세요.</li>
+      </ul>
+    </aside>
+
+    <nav class="toc" aria-label="목차">
+      <p>목차</p>
+      <ol>
+        <li><a href="#terms">도메인, DNS, 호스팅, SSL: 네 가지 낱말</a></li>
+        <li><a href="#flow">주소창에 입력하면 일어나는 일</a></li>
+        <li><a href="#domain">도메인 고르기: .com, .kr, .co.kr, .or.kr</a></li>
+        <li><a href="#hosting">호스팅의 세 가지 형태</a></li>
+        <li><a href="#https">HTTPS와 SSL 인증서</a></li>
+        <li><a href="#risk">운영하다 사고 나는 세 가지</a></li>
+        <li><a href="#check">지금 우리 사이트에서 확인할 것</a></li>
+        <li><a href="#faq">자주 묻는 질문</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="terms">도메인, DNS, 호스팅, SSL: 네 가지 낱말</h2>
+    <p>공연장에 비유해 보면 쉽습니다. 관객이 공연장을 찾아오려면 <strong>주소</strong>가 있어야 하고, 그 주소가 실제로 어느 건물인지 알려 주는 <strong>지도</strong>가 있어야 하고, 무대와 객석이 있는 <strong>건물</strong>이 있어야 합니다.</p>
+    <div class="defs">
+      <div class="def a"><span class="ic">1</span><div><h3>도메인 = 주소</h3><p>thejmstudio.co.kr처럼 사람이 기억하고 입력하는 이름입니다. 컴퓨터는 원래 숫자로 된 주소(IP 주소)로 서로를 찾는데, 이 숫자를 사람이 외우기 쉽게 만든 것이 도메인입니다. 사는 것이 아니라 <strong>일정 기간 빌려 쓰고 갱신</strong>합니다.</p></div></div>
+      <div class="def a"><span class="ic">2</span><div><h3>DNS = 주소록</h3><p>“이 도메인은 어느 서버로 가면 되는지”를 적어 둔 기록입니다. 홈페이지는 어디로, 메일은 어디로 보낼지가 각각 한 줄씩 적혀 있습니다. 이 기록을 맡아 두는 곳을 <strong>네임서버</strong>라고 합니다.</p></div></div>
+      <div class="def a"><span class="ic">3</span><div><h3>호스팅 = 건물</h3><p>홈페이지의 글, 사진, 코드가 실제로 놓여 있고 방문자에게 화면을 보내 주는 서버입니다. 직접 서버를 두지 않고 업체의 서버 공간을 빌려 쓰는 것을 호스팅이라고 부릅니다.</p></div></div>
+      <div class="def a"><span class="ic">4</span><div><h3>SSL 인증서 = 잠금장치</h3><p>방문자와 사이트 사이에 오가는 내용을 암호화해 주는 증명서입니다. 이것이 있어야 주소가 https://로 시작하고, 브라우저 주소창에 경고가 뜨지 않습니다.</p></div></div>
+    </div>
+    <div class="callout"><p><strong>한 줄 정리:</strong> 도메인만 있으면 주소만 있고 건물이 없는 상태, 호스팅만 있으면 건물은 있는데 찾아올 주소가 없는 상태입니다. <strong>둘을 DNS로 이어야</strong> 홈페이지가 열립니다.</p></div>
+
+    <h2 id="flow">주소창에 입력하면 일어나는 일</h2>
+    <p>방문자가 주소창에 도메인을 입력하면, 브라우저는 먼저 DNS에 이 주소가 어느 서버인지 묻고, 알려 준 서버에 찾아가 페이지를 받아 옵니다. 메일도 같은 주소록을 씁니다. 누군가 우리 도메인으로 메일을 보내면, 보내는 쪽 메일 서버가 DNS에서 <strong>MX 레코드</strong>(메일 배달 주소)를 찾아 그곳으로 배달합니다.</p>
+    <figure class="fig">
+      <div class="fig-box">
+        <svg viewBox="0 0 640 360" role="img" aria-label="주소창에 도메인을 입력하면 브라우저가 DNS에 주소를 묻고, DNS가 서버 위치를 알려 주면 브라우저가 호스팅 서버에서 페이지를 받아 온다. 같은 DNS에 적힌 MX 레코드는 메일을 메일 서버로 보낸다." font-family="Pretendard, system-ui, sans-serif">
+          <text x="320" y="30" text-anchor="middle" fill="#bcb8c9" font-size="13" letter-spacing="1">주소창에 도메인을 입력하면</text>
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#bcb8c9"/></marker>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#ff3a52"/></marker>
+          </defs>
+          <rect x="30" y="80" width="150" height="70" rx="12" fill="rgba(239,237,245,.05)" stroke="rgba(239,237,245,.3)"/>
+          <text x="105" y="111" text-anchor="middle" fill="#efedf5" font-size="16" font-weight="700">브라우저</text>
+          <text x="105" y="133" text-anchor="middle" fill="#8b879b" font-size="12">방문자의 화면</text>
+          <rect x="245" y="80" width="150" height="70" rx="12" fill="rgba(164,135,255,.1)" stroke="#a487ff"/>
+          <text x="320" y="111" text-anchor="middle" fill="#efedf5" font-size="16" font-weight="700">DNS</text>
+          <text x="320" y="133" text-anchor="middle" fill="#bcb8c9" font-size="12">주소록 (네임서버)</text>
+          <rect x="460" y="80" width="150" height="70" rx="12" fill="rgba(255,58,82,.1)" stroke="#ff3a52"/>
+          <text x="535" y="111" text-anchor="middle" fill="#efedf5" font-size="16" font-weight="700">호스팅 서버</text>
+          <text x="535" y="133" text-anchor="middle" fill="#bcb8c9" font-size="12">홈페이지 파일</text>
+          <path d="M182 100 L241 100" stroke="#bcb8c9" stroke-width="1.5" marker-end="url(#ah)"/>
+          <path d="M243 130 L184 130" stroke="#a487ff" stroke-width="1.5" marker-end="url(#ah)"/>
+          <text x="212" y="68" text-anchor="middle" fill="#bcb8c9" font-size="13">① 이 주소 어디예요?</text>
+          <text x="212" y="174" text-anchor="middle" fill="#a487ff" font-size="13">② 이 서버로 가세요</text>
+          <path d="M105 152 L105 200 L535 200 L535 154" fill="none" stroke="#ff3a52" stroke-width="1.5" marker-end="url(#ar)"/>
+          <text x="440" y="224" text-anchor="middle" fill="#ff3a52" font-size="13">③ 페이지 요청 → ④ 화면 받기</text>
+          <path d="M320 152 L320 266" stroke="#a487ff" stroke-width="1.5" stroke-dasharray="3 4"/>
+          <rect x="245" y="268" width="150" height="56" rx="12" fill="rgba(164,135,255,.06)" stroke="rgba(164,135,255,.5)" stroke-dasharray="5 5"/>
+          <text x="320" y="293" text-anchor="middle" fill="#efedf5" font-size="14" font-weight="600">MX 레코드</text>
+          <text x="320" y="312" text-anchor="middle" fill="#8b879b" font-size="12">메일 배달 주소</text>
+          <path d="M397 296 L456 296" stroke="#a487ff" stroke-width="1.5" marker-end="url(#ah)"/>
+          <rect x="460" y="268" width="150" height="56" rx="12" fill="rgba(239,237,245,.05)" stroke="rgba(239,237,245,.3)"/>
+          <text x="535" y="293" text-anchor="middle" fill="#efedf5" font-size="14" font-weight="600">메일 서버</text>
+          <text x="535" y="312" text-anchor="middle" fill="#8b879b" font-size="12">도메인 메일</text>
+          <text x="105" y="300" text-anchor="middle" fill="#8b879b" font-size="12">같은 주소록에</text>
+          <text x="105" y="318" text-anchor="middle" fill="#8b879b" font-size="12">메일 주소도 적힙니다</text>
+        </svg>
+      </div>
+      <figcaption>홈페이지와 메일은 같은 DNS 주소록을 씁니다. 그래서 주소록을 옮기거나 고칠 때 메일 설정을 빠뜨리면 홈페이지는 멀쩡한데 메일만 끊길 수 있습니다.</figcaption>
+    </figure>
+    <p>여기서 중요한 점은 <strong>도메인, DNS, 호스팅, 메일이 서로 다른 회사에 있어도 된다</strong>는 것입니다. 이 사이트도 그렇습니다. thejmstudio.co.kr의 네임서버는 카페24에 있고, 홈페이지는 Vercel이라는 호스팅에서 열립니다. 주소록에 “홈페이지는 Vercel로”라고 적어 둔 덕분에 둘이 이어집니다. 나중에 호스팅을 옮기더라도 주소록의 한 줄만 바꾸면 주소는 그대로 쓸 수 있습니다.</p>
+
+    <h2 id="domain">도메인 고르기: .com, .kr, .co.kr, .or.kr</h2>
+    <p>도메인 끝부분은 크게 세계 공통으로 쓰는 <strong>일반 도메인</strong>(.com, .net 등)과 나라를 나타내는 <strong>국가 도메인</strong>(.kr 등)으로 나뉩니다. 한국인터넷정보센터(KRNIC) 안내를 기준으로 자주 쓰는 것만 정리하면 다음과 같습니다.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col">형태</th><th scope="col">예시</th><th scope="col">누가 등록할 수 있나</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">.com</th><td>studio.com</td><td>제한 없음. 해외 방문자가 많을 때도 무난함</td></tr>
+          <tr><th scope="row">.kr</th><td>studio.kr</td><td>대한민국에 주소지가 있는 개인·법인</td></tr>
+          <tr><th scope="row">.co.kr</th><td>studio.co.kr</td><td>대한민국 주소지가 있는 법인 또는 개인</td></tr>
+          <tr><th scope="row">.or.kr</th><td>theater.or.kr</td><td>대한민국 주소지가 있는 비영리 법인·단체</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>.kr 계열 도메인은 한국인터넷진흥원(KISA)이 직접 신청을 받지 않고, KISA와 계약한 <strong>등록대행자</strong>(가비아, 카페24 같은 업체) 홈페이지에서 신청합니다. 등록대행자마다 수수료와 부가 서비스가 다르므로 비교해서 고르면 됩니다.</p>
+    <p>고를 때는 확장자보다 <strong>말로 불러 주기 쉬운지</strong>가 더 중요합니다. 전화로 불러 줄 때 헷갈리는 철자, 하이픈(-), 숫자는 될 수 있으면 피하세요. 예술 단체라면 단체명을 그대로 쓰고, 쓰고 싶은 이름이 이미 등록되어 있다면 .or.kr이나 .kr로 같은 이름을 찾아보는 방법도 있습니다.</p>
+
+    <h2 id="hosting">호스팅의 세 가지 형태</h2>
+    <p>“호스팅을 어디서 하느냐”는 사실 “홈페이지를 어떻게 만드느냐”와 함께 정해집니다.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col">형태</th><th scope="col">어떤 것</th><th scope="col">잘 맞는 경우</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">홈페이지 빌더</th><td>아임웹, 카페24, 윅스처럼 만드는 도구와 호스팅이 한 서비스에 묶인 형태</td><td>직접 글과 사진을 자주 고치고, 쇼핑·예약 기능을 빌더가 제공하는 범위에서 쓸 때</td></tr>
+          <tr><th scope="row">웹 호스팅·서버</th><td>서버 공간을 빌려 워드프레스 같은 프로그램을 설치해 운영하는 형태</td><td>게시판·회원 기능이 많고, 업데이트와 보안 관리를 맡아 줄 사람이 있을 때</td></tr>
+          <tr><th scope="row">정적 사이트 호스팅</th><td>Vercel, Netlify, GitHub Pages처럼 미리 만든 페이지 파일을 빠르게 내보내는 형태</td><td>소개·포트폴리오처럼 내용이 정해진 사이트. 속도가 빠르고 관리할 서버가 적음</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>빌더를 쓰면 호스팅을 따로 고를 일이 거의 없습니다. 대신 결제 연동처럼 빌더가 정한 범위 안에서만 쓸 수 있는 기능이 생깁니다(<a href="/deep-ai/website-payment-pg.html">홈페이지 결제 연동 글</a> 참고). 어떤 형태든 <strong>도메인은 내 명의로 따로 두고 호스팅에 연결하는 방식</strong>이 나중에 옮기기 편합니다.</p>
+
+    <h2 id="https">HTTPS와 SSL 인증서</h2>
+    <p>구글 크롬은 2018년 크롬 68부터 https가 아닌 모든 페이지의 주소창에 <strong>“Not secure”(안전하지 않음)</strong> 경고를 띄우고 있습니다. 문의 폼이 있는 사이트에 이 표시가 보이면 방문자는 정보를 적기 망설입니다.</p>
+    <p>예전에는 인증서를 따로 사야 했지만, 지금은 비영리 인증기관 <strong>Let’s Encrypt</strong>처럼 도메인을 가진 누구나 무료로 인증서를 받고 자동으로 갱신할 수 있는 방법이 있습니다. 홈페이지 빌더와 정적 사이트 호스팅은 대부분 도메인만 연결하면 인증서를 자동으로 붙여 줍니다. 웹 호스팅이라면 인증서가 포함되는지, 자동으로 갱신되는지 확인하세요.</p>
+    <div class="callout"><p><strong>한 줄 정리:</strong> 주소창에 경고가 보이면 인증서가 없거나 만료된 것입니다. 지금은 대부분 <strong>무료·자동</strong>으로 해결할 수 있습니다.</p></div>
+
+    <h2 id="risk">운영하다 사고 나는 세 가지</h2>
+    <h3>1. 도메인 만료</h3>
+    <p>도메인 갱신을 놓치면 홈페이지와 도메인 메일이 <strong>동시에</strong> 멈춥니다. .com 같은 일반 도메인은 국제 기구 ICANN의 규칙에 따라 등록 업체가 만료 약 한 달 전과 약 일주일 전에 최소 두 번 알림을 보내야 합니다. 문제는 그 알림이 <strong>등록할 때 적은 이메일</strong>로 간다는 점입니다. 퇴사한 직원의 메일이나 제작사 담당자의 메일로 등록되어 있으면 알림을 아무도 보지 못합니다.</p>
+    <p>만료된 뒤에도 바로 사라지지는 않습니다. 일반 도메인은 삭제된 뒤에도 30일 동안 원래 주인이 되살릴 수 있는 기간(복구 유예 기간)이 있습니다. 하지만 이 기간이 지나면 누구나 그 도메인을 다시 등록할 수 있습니다. .kr 도메인은 규칙이 따로 있으니 등록대행자의 안내를 확인하세요. 가장 확실한 방법은 <strong>자동 갱신을 켜 두고 결제 카드의 유효기간까지 챙기는 것</strong>입니다.</p>
+    <h3>2. 옮기다가 메일이 끊김</h3>
+    <p>호스팅을 옮기면서 네임서버를 새 업체로 바꾸면, 예전 주소록에 있던 기록은 따라오지 않습니다. Vercel 문서도 네임서버를 바꾸기 전에 <strong>메일용 MX 레코드와 인증용 TXT 레코드</strong>를 포함한 기존 기록을 먼저 옮겨 두라고 안내합니다. 이것을 빠뜨리면 홈페이지는 잘 열리는데 메일만 받지 못하는 일이 생깁니다. 서치 콘솔 같은 서비스의 소유권 확인 기록도 TXT 레코드인 경우가 많습니다(<a href="/deep-ai/google-search-console.html">구글 서치 콘솔 글</a> 참고).</p>
+    <p>네임서버를 통째로 바꾸지 않고 <strong>홈페이지를 가리키는 한 줄(A 또는 CNAME 레코드)만 바꾸는 방법</strong>도 있습니다. 이 경우 메일 기록은 건드리지 않으니 더 안전합니다. 바꾼 내용이 전 세계에 퍼지기까지는 시간이 걸려서, 네임서버 변경은 하루 정도 걸릴 수 있습니다.</p>
+    <h3>3. 명의가 내 것이 아님</h3>
+    <p>제작사가 대신 등록하면서 제작사 명의로 되어 있으면, 업체를 바꾸거나 연락이 끊겼을 때 도메인을 옮기기 어려울 수 있습니다. 이 부분은 <a href="/deep-ai/website-quote-checklist.html">홈페이지 견적서 체크리스트 글</a>에서 자세히 다뤘습니다. .kr 도메인은 <a href="https://whois.kr" rel="noopener">whois.kr</a>에서 등록인 정보를 조회할 수 있습니다. 등록대행자를 바꾸는 것도 가능한데, KRNIC 안내에 따르면 이전 자체에 별도 수수료는 없지만 이전할 때 사용 기간을 1년 연장해야 합니다.</p>
+
+    <h2 id="check">지금 우리 사이트에서 확인할 것</h2>
+    <ul class="checklist">
+      <li>도메인 등록인이 우리 단체(또는 대표자) 이름으로 되어 있는가</li>
+      <li>등록 업체의 관리 계정 아이디와 비밀번호를 우리가 가지고 있는가</li>
+      <li>갱신 알림을 받는 이메일이 지금도 누군가 읽는 주소인가</li>
+      <li>자동 갱신이 켜져 있고, 등록된 결제 카드가 유효한가</li>
+      <li>도메인 만료일과 호스팅 만료일을 각각 알고 있는가</li>
+      <li>주소창에 https와 자물쇠가 보이는가</li>
+      <li>네임서버가 어디에 있는지, 메일 기록(MX)을 누가 관리하는지 알고 있는가</li>
+    </ul>
+    <p>하나라도 모르는 항목이 있다면 제작사나 관리 담당자에게 지금 물어 두는 것이 좋습니다. 문제가 생긴 뒤에는 확인하는 데만 며칠이 걸릴 수 있습니다. 홈페이지를 새로 만들지 고칠지 고민 중이라면 <a href="/deep-ai/website-renewal-signs.html">홈페이지 리뉴얼 신호 글</a>도 함께 보세요.</p>
+
+    <h2 id="faq">자주 묻는 질문</h2>
+    <div class="p-faq">
+      <details><summary>도메인만 사면 홈페이지가 생기나요?</summary><p>아닙니다. 도메인은 주소일 뿐이고, 홈페이지 파일이 놓일 호스팅이 따로 있어야 합니다. 홈페이지 빌더를 쓰면 호스팅이 포함되어 있어서 도메인을 연결하기만 하면 됩니다.</p></details>
+      <details><summary>호스팅 업체를 바꾸면 도메인도 바꿔야 하나요?</summary><p>바꾸지 않아도 됩니다. 도메인과 호스팅은 따로 관리되므로, DNS에서 홈페이지를 가리키는 기록만 새 호스팅으로 바꾸면 같은 주소를 계속 쓸 수 있습니다. 네임서버를 통째로 옮긴다면 메일용 MX 레코드도 함께 옮겨야 합니다.</p></details>
+      <details><summary>도메인 메일(info@우리도메인)은 어떻게 만드나요?</summary><p>도메인 메일을 제공하는 메일 서비스에 가입한 뒤, 그 서비스가 알려 주는 MX 레코드를 도메인의 DNS에 적으면 됩니다. 홈페이지 호스팅과 메일 서비스는 서로 다른 회사여도 괜찮습니다.</p></details>
+      <details><summary>DNS를 바꿨는데 왜 바로 반영되지 않나요?</summary><p>DNS 기록은 전 세계 여러 곳에 잠시 저장되어 쓰이기 때문에, 바뀐 내용이 퍼지는 데 시간이 걸립니다. 기록 한 줄을 고치면 보통 몇 분에서 몇 시간, 네임서버를 바꾸면 하루 정도 걸릴 수 있습니다.</p></details>
+    </div>
+
+    <aside class="p-cta">
+      <h2>도메인과 호스팅, 어디서부터 정리할지 막막하다면</h2>
+      <p>지금 쓰는 도메인 주소와 홈페이지를 알려 주시면, 어떤 구성으로 되어 있는지와 먼저 챙길 부분을 함께 살펴봐 드립니다.</p>
+      <div class="row">
+        <a class="btn primary" href="/#contact">프로젝트 문의</a>
+        <a class="btn" href="/deep-ai/website-quote-checklist.html">견적서 체크리스트 보기</a>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="p-nav" aria-label="글 이동"><a href="/deep-ai/embedding-vector-db.html">← 이전 글: 임베딩과 벡터 DB란? AI가 비슷한 뜻을 찾는 방법</a><a href="/deep-ai/">글 목록 →</a></nav>
+</article>
+</main>
+
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <span class="small">© 2026 JM Studio — 예술인·비즈니스를 위한 웹사이트 제작 · 브랜딩 · AI 자동화</span>
+    <div class="foot-links">
+      <a href="/#services">서비스</a>
+      <a href="/work.html">작업</a>
+      <a href="/pricing.html">패키지</a>
+      <a href="/ai-automation.html">AI 자동화</a>
+      <a href="/deep-ai/">Deep AI</a>
+      <a href="/#contact">문의</a>
+    </div>
+  </div>
+</footer>
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+document.addEventListener('click',(e)=>{const a=e.target.closest('a');if(!a||!window.gtag)return;if(a.getAttribute('href')==='/#contact')gtag('event','blog_cta_click',{page:'deep-ai/domain-hosting-basics'});});
+</script>
+</body>
+</html>

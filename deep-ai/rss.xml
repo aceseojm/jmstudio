@@ -6,7 +6,97 @@
   <atom:link href="https://www.thejmstudio.co.kr/deep-ai/rss.xml" rel="self" type="application/rss+xml" />
   <description>AI 에이전트, RAG, 워크플로 자동화, 검색 노출까지. 도입을 고민할 때 알아야 할 개념을 쉬운 말로 정리하는 JM Studio의 블로그입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Mon, 07 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+   <title>llms.txt란? AI에게 사이트를 소개하는 파일</title>
+   <link>https://www.thejmstudio.co.kr/deep-ai/what-is-llms-txt.html</link>
+   <guid isPermaLink="true">https://www.thejmstudio.co.kr/deep-ai/what-is-llms-txt.html</guid>
+   <pubDate>Tue, 08 Dec 2026 09:00:00 +0900</pubDate>
+   <description>llms.txt는 사이트 소개와 꼭 읽을 페이지 목록을 AI가 읽기 쉬운 마크다운으로 정리해 두는 파일입니다. robots.txt·sitemap.xml과의 차이, 쓰는 형식과 예시, 구글 검색의 공식 입장, 만들 때 지킬 점을 정리했습니다.</description>
+   <content:encoded><![CDATA[<aside class="summary">
+      <span class="eyebrow">세 줄 요약</span>
+      <ul>
+        <li><strong>llms.txt</strong>는 사이트 맨 위 주소(/llms.txt)에 두는 마크다운 문서로, 사이트 소개와 꼭 읽을 페이지 목록을 AI가 읽기 쉽게 정리한 것입니다.</li>
+        <li>2024년에 제안된 형식이고 <strong>공식 표준은 아닙니다.</strong> 구글 검색은 이 파일을 쓰지 않는다고 밝혔습니다.</li>
+        <li>만드는 부담이 작아 <strong>해 두면 손해는 없지만</strong>, 검색 순위를 올려 주는 장치는 아닙니다. 본문과 내용이 어긋나지 않게 관리하는 것이 중요합니다.</li>
+      </ul>
+    </aside>
+
+    <h2 id="what">llms.txt는 무엇인가</h2>
+    <p>llms.txt는 2024년 9월 제러미 하워드(Jeremy Howard)가 <a href="https://llmstxt.org/" rel="noopener">llmstxt.org</a>에서 제안한 형식입니다. 이름의 LLM은 ChatGPT, Claude, Gemini 같은 <strong>대규모 언어 모델</strong>을 뜻합니다.</p>
+    <p>제안 배경은 단순합니다. 웹페이지는 사람이 보도록 만들어져서 메뉴, 광고, 스크립트 사이에 정보가 섞여 있습니다. AI가 이것을 깨끗한 글로 다시 뽑아내기는 번거롭고 부정확합니다. 그래서 <strong>사이트의 핵심 정보와 중요한 링크를 한 파일에 간결하게 모아 두자</strong>는 것입니다. 공연장에 비유하면, 극장 곳곳의 안내판 대신 처음 온 손님에게 건네는 <strong>한 장짜리 안내지</strong>입니다.</p>
+    <p>제안서 최신판(v2.1)에 따르면 지금은 수천 개 사이트가 이 파일을 두고 있고, OpenAI·Anthropic·구글 같은 AI 회사들도 개발자 문서에 llms.txt를 두고 있습니다. 다만 여전히 <strong>제안 단계의 관례</strong>이고, 웹 표준 기구가 정한 규격은 아닙니다.</p>
+
+    <h2 id="compare">robots.txt, sitemap.xml과 무엇이 다를까</h2>
+    <p>세 파일 모두 사이트 맨 위 주소에 두는 약속된 이름이라 비슷해 보이지만, 하는 일이 다릅니다.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col">파일</th><th scope="col">누구에게</th><th scope="col">무엇을 알려 주나</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">robots.txt</th><td>검색 로봇 등 자동 수집 도구</td><td>어디까지 들어와도 되는지(접근 허용 범위)</td></tr>
+          <tr><th scope="row">sitemap.xml</th><td>검색 엔진</td><td>사이트에 있는 페이지 전체 목록과 수정일</td></tr>
+          <tr><th scope="row">llms.txt</th><td>AI 모델·AI 에이전트</td><td>사이트 소개와, 먼저 읽을 만한 페이지를 골라 둔 목록</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>제안서는 사이트맵이 llms.txt를 대신할 수 없는 이유로, 사이트맵은 <strong>모든 페이지를 빠짐없이 나열</strong>하기 때문에 AI가 한 번에 읽기엔 너무 많고 필요 없는 정보도 많다는 점을 듭니다. llms.txt는 전부가 아니라 <strong>골라서 요약한 목록</strong>입니다. 사이트맵과 RSS의 차이는 <a href="https://www.thejmstudio.co.kr/deep-ai/sitemap-vs-rss.html">사이트맵과 RSS 글</a>에서 따로 정리했습니다.</p>
+    <div class="callout"><p><strong>한 줄 정리:</strong> robots.txt는 출입 규칙, sitemap.xml은 전체 지도, llms.txt는 <strong>처음 온 손님용 안내지</strong>입니다.</p></div>
+
+    <h2 id="format">어떻게 쓰나: 형식과 예시</h2>
+    <p>llms.txt는 제목에 #, 목록에 -를 쓰는 <strong>마크다운</strong> 형식의 글입니다. 제안서가 정한 순서는 다음과 같습니다.</p>
+    <ol>
+      <li><strong># 사이트 이름</strong>: 유일하게 꼭 있어야 하는 부분입니다.</li>
+      <li><strong>&gt; 한두 문장 요약</strong>: 나머지를 이해하는 데 필요한 핵심 정보입니다.</li>
+      <li><strong>자세한 설명</strong>(선택): 문단이나 목록으로 덧붙입니다.</li>
+      <li><strong>## 묶음 제목과 링크 목록</strong>(선택): “- [페이지 이름](주소): 한 줄 설명” 형태로 적습니다.</li>
+    </ol>
+    <p>가상의 극단이라면 이렇게 쓸 수 있습니다.</p>
+    <p class="code-label">llms.txt 예시 (가상의 단체)</p>
+<pre class="code"><span class="k"># 극단 새벽빛</span>
+
+<span class="s">&gt; 서울 대학로에서 활동하는 창작 연극 단체. 2015년 창단,
+&gt; 매년 봄·가을 정기공연과 청소년 연극 교육을 운영합니다.</span>
+
+- 대표: 홍길동 · 문의: 홈페이지 문의 폼
+- 공연 예매는 외부 예매처에서만 진행합니다.
+
+<span class="k">## 공연</span>
+
+- [2026 가을 정기공연](https://example.kr/show/2026-fall): 일정, 장소, 출연진, 관람 연령
+- [지난 공연 기록](https://example.kr/archive): 2015년부터의 작품 목록
+
+<span class="k">## 안내</span>
+
+- [예매·환불 규정](https://example.kr/ticket-policy): 취소 기한과 수수료
+- [교육 프로그램](https://example.kr/class): 청소년 연극 수업 일정과 신청 방법</pre>
+    <p>사람이 읽어도 그대로 이해되는 글이라는 점이 중요합니다. 특별한 코드나 태그는 없습니다. 제안서는 여기에 더해 페이지마다 <strong>마크다운 버전</strong>(예: page.html.md)을 같은 주소에 두는 방법도 권하지만, 소개용 홈페이지라면 llms.txt 한 파일로 시작해도 충분합니다.</p>
+
+    <h2 id="who">누가 읽을까: 구글의 입장</h2>
+    <p>가장 많이 받는 질문은 “이걸 만들면 AI 검색에 더 잘 나오나요?”입니다. 구글은 이에 대해 분명하게 안내합니다. 구글 검색 센터의 생성형 AI 기능 안내 문서는 <strong>구글 검색(생성형 AI 기능 포함)에 나오기 위해 AI용 텍스트 파일, 마크업, 마크다운을 새로 만들 필요가 없고, 구글 검색은 이것들을 쓰지 않는다</strong>고 적고 있습니다. 같은 문서에서 다른 서비스나 시스템을 위해 llms.txt를 만들어 관리하는 것은 전혀 문제가 없지만, 구글 검색은 이 파일을 무시하므로 노출이나 순위에 도움도 손해도 되지 않는다고 덧붙입니다.</p>
+    <p>제안서가 설명하는 쓰임새는 검색 순위가 아니라 <strong>필요할 때 꺼내 읽는 참고 자료</strong>입니다. 사용자가 AI 도우미에게 무언가를 물었을 때, AI가 그 자리에서 사이트를 찾아가 llms.txt부터 읽고 필요한 링크를 따라가는 방식입니다. 어떤 AI 서비스가 이 파일을 실제로 얼마나 읽는지는 서비스마다 다르고, 대부분 공개하지 않습니다.</p>
+    <div class="callout"><p><strong>한 줄 정리:</strong> 구글 검색 노출을 위해서라면 llms.txt가 아니라 <strong>본문을 잘 쓰는 것</strong>이 답입니다. llms.txt는 그 밖의 AI 도구를 위한 덤입니다. AI 검색에 잘 인용되는 글의 조건은 <a href="https://www.thejmstudio.co.kr/deep-ai/seo-vs-geo.html">SEO와 GEO 글</a>에 정리했습니다.</p></div>
+
+    <h2 id="case">이 사이트의 llms.txt</h2>
+    <p>이 사이트도 <a href="https://www.thejmstudio.co.kr/llms.txt">/llms.txt</a>를 두고 있습니다. 맨 위에 스튜디오 이름과 한 문단 소개, 그 아래에 주요 페이지(서비스, 제작 사례, 비용 안내, 블로그) 목록과 Deep AI 글 목록이 한 줄 설명과 함께 들어 있습니다.</p>
+    <p>관리 방식도 단순하게 만들었습니다. 새 블로그 글이 발행될 때 llms.txt에 그 글의 한 줄 요약이 자동으로 추가됩니다. 사이트맵, RSS와 같은 시점에 함께 갱신되므로 사람이 따로 챙기지 않아도 세 파일의 내용이 어긋나지 않습니다.</p>
+
+    <h2 id="tips">만들 때 지킬 다섯 가지</h2>
+    <ol>
+      <li><strong>본문과 같은 내용만 적습니다.</strong> 페이지에 없는 자랑이나 다른 가격을 llms.txt에만 적으면, AI가 틀린 정보를 퍼뜨리는 원인이 됩니다.</li>
+      <li><strong>전부가 아니라 골라서 적습니다.</strong> 모든 페이지를 나열하는 것은 사이트맵의 일입니다. 처음 온 사람이 꼭 알아야 할 페이지만 고릅니다.</li>
+      <li><strong>한 줄 설명을 구체적으로 씁니다.</strong> “공연 안내”보다 “일정, 장소, 출연진, 관람 연령”이 AI에게 훨씬 쓸모 있습니다.</li>
+      <li><strong>바뀌면 함께 고칩니다.</strong> 공연이 끝났거나 연락처가 바뀌었는데 llms.txt에 예전 정보가 남아 있으면 오히려 해가 됩니다. 수정할 때 같이 고치는 절차를 정해 두세요.</li>
+      <li><strong>공개해도 되는 정보만 넣습니다.</strong> llms.txt는 누구나 열어 볼 수 있는 파일입니다. 내부 자료나 개인 연락처는 넣지 않습니다.</li>
+    </ol>
+
+    <h2 id="faq">자주 묻는 질문</h2>
+    <div class="p-faq">
+      <details><summary>llms.txt를 만들면 AI 검색에 더 잘 나오나요?</summary><p>그렇다고 보장할 수 없습니다. 구글은 구글 검색(생성형 AI 기능 포함)이 llms.txt를 쓰지 않으며, 만들어도 노출이나 순위에 도움도 손해도 되지 않는다고 안내합니다. 다른 AI 도구가 참고할 수는 있지만, 어떤 서비스가 얼마나 읽는지는 대부분 공개되어 있지 않습니다.</p></details>
+      <details><summary>robots.txt에서 AI 로봇을 막으면 llms.txt도 소용없나요?</summary><p>두 파일은 하는 일이 다릅니다. robots.txt는 자동 수집 도구의 접근 범위를 정하고, llms.txt는 읽을 때 참고할 소개와 목록을 제공합니다. 특정 AI 로봇의 접근을 막았다면 그 로봇은 llms.txt를 포함한 사이트 내용을 가져가지 않는 것이 원칙입니다.</p></details>
+      <details><summary>홈페이지 빌더로 만든 사이트에도 둘 수 있나요?</summary><p>빌더가 사이트 맨 위 주소에 텍스트 파일을 올리는 기능을 제공하는지에 달려 있습니다. 일부 빌더와 문서 도구는 llms.txt를 자동으로 만들어 주기도 합니다. 지원하지 않는다면 억지로 만들 필요는 없고, 본문과 자주 묻는 질문 페이지를 잘 정리하는 편이 더 효과적입니다.</p></details>
+      <details><summary>llms.txt는 한국어로 써도 되나요?</summary><p>됩니다. 정해진 언어는 없습니다. 사이트의 주 언어로 쓰고, 해외 방문자가 많다면 영어 소개 문단을 함께 넣는 방법도 있습니다. 중요한 것은 본문과 같은 정보를 정확하게 적는 것입니다.</p></details>
+    </div>]]></content:encoded>
+  </item>
   <item>
    <title>도메인과 호스팅이란? 처음 홈페이지 만들 때 알아야 할 것</title>
    <link>https://www.thejmstudio.co.kr/deep-ai/domain-hosting-basics.html</link>

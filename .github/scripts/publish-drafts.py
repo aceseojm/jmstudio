@@ -7,7 +7,7 @@
 cat: chat(AI 챗봇·RAG) | auto(에이전트·자동화) | seo(검색 노출) | ops(홈페이지 운영)
 글이 없는 탭은 hidden으로 숨기고, 첫 글이 발행되면 보인다.
 
-GitHub Actions가 매일 오전 9시(KST)에 실행한다. 직접 실행: python3 .github/scripts/publish-drafts.py [--today YYYY-MM-DD]
+GitHub Actions가 매일 오전 8시 17분(KST)부터 여러 번 실행한다(예약 지연 대비). 직접 실행: python3 .github/scripts/publish-drafts.py [--today YYYY-MM-DD]
 """
 import json, re, subprocess, sys
 from datetime import datetime, timezone, timedelta

@@ -6,7 +6,132 @@
   <atom:link href="https://www.thejmstudio.co.kr/deep-ai/rss.xml" rel="self" type="application/rss+xml" />
   <description>AI 에이전트, RAG, 워크플로 자동화, 검색 노출까지. 도입을 고민할 때 알아야 할 개념을 쉬운 말로 정리하는 JM Studio의 블로그입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Wed, 09 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+   <title>자동화가 멈췄을 때: 오류 알림과 재시도 설계</title>
+   <link>https://www.thejmstudio.co.kr/deep-ai/automation-error-retry.html</link>
+   <guid isPermaLink="true">https://www.thejmstudio.co.kr/deep-ai/automation-error-retry.html</guid>
+   <pubDate>Thu, 10 Dec 2026 09:00:00 +0900</pubDate>
+   <description>자동화는 만드는 것보다 멈췄을 때 알아채고 되살리는 설계가 중요합니다. 기다리면 풀리는 오류와 고쳐야 하는 오류 나누기, 지수 백오프 재시도, 중복 발송 막기, 알림 설계, 조용히 멈춘 자동화 잡기, n8n·Make·Zapier의 오류 처리 기능을 정리했습니다.</description>
+   <content:encoded><![CDATA[<aside class="summary">
+      <span class="eyebrow">세 줄 요약</span>
+      <ul>
+        <li>오류는 <strong>기다리면 풀리는 오류</strong>(연결 끊김, 시간 초과, 사용량 초과)와 <strong>사람이 고쳐야 하는 오류</strong>(로그인 만료, 잘못된 데이터)로 나눠 대응합니다.</li>
+        <li>앞의 것은 <strong>간격을 늘려 가며 자동 재시도</strong>하고, 뒤의 것은 바로 <strong>담당자에게 알림</strong>을 보냅니다.</li>
+        <li>가장 위험한 건 오류 없이 <strong>조용히 멈춘 경우</strong>입니다. “오늘 처리 0건”도 알림 대상으로 둡니다.</li>
+      </ul>
+    </aside>
+
+    <h2 id="why">자동화는 왜 멈출까</h2>
+    <p>자동화는 여러 서비스를 이어 붙인 구조입니다. 메일함, 구글 시트, AI 모델, 메신저가 하나씩 이어져 있고, 그중 <strong>하나만 삐끗해도 전체가 멈춥니다.</strong> 우리 쪽 설정은 그대로인데도 멈추는 일이 흔한 이유입니다.</p>
+    <ul>
+      <li><strong>연결한 서비스가 잠시 응답하지 않음:</strong> 점검, 일시적 장애, 네트워크 문제</li>
+      <li><strong>사용량 한도에 걸림:</strong> AI 모델이나 외부 서비스가 짧은 시간에 너무 많은 요청을 막음</li>
+      <li><strong>로그인이 풀림:</strong> 연결해 둔 계정의 비밀번호를 바꿨거나, 인증이 만료됨</li>
+      <li><strong>들어온 데이터가 예상과 다름:</strong> 첨부 파일이 너무 크거나, 빈칸이어야 할 곳에 이상한 값이 들어옴</li>
+      <li><strong>상대 서비스가 바뀜:</strong> 연결 방식이나 항목 이름이 바뀌어 예전 설정이 맞지 않음</li>
+    </ul>
+    <p>어떤 도구를 쓰든 이런 일은 생깁니다. 그래서 목표는 “절대 멈추지 않게”가 아니라 <strong>“멈추면 스스로 다시 해 보고, 안 되면 바로 사람이 알게”</strong>입니다.</p>
+
+    <h2 id="types">기다리면 풀리는 오류, 고쳐야 하는 오류</h2>
+    <p>오류를 두 종류로 나누는 것이 설계의 출발점입니다.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col">구분</th><th scope="col">예시</th><th scope="col">대응</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">기다리면 풀리는 오류</th><td>연결 끊김, 응답 시간 초과, 상대 서버 일시 장애, 짧은 시간 사용량 초과</td><td>잠시 뒤 <strong>자동 재시도</strong>. 여러 번 실패하면 알림</td></tr>
+          <tr><th scope="row">사람이 고쳐야 하는 오류</th><td>로그인·인증 만료, 권한 없음, 잘못된 형식의 데이터, 월 사용 한도 도달</td><td>재시도해도 같은 결과. <strong>바로 알림</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>헷갈리는 경우도 있습니다. 같은 “사용량 초과”라도 짧은 시간에 몰려서 막힌 것이면 기다리면 풀리지만, 한 달 사용 한도에 닿은 것이면 기다려도 풀리지 않습니다. 예를 들어 Anthropic의 API 문서는 같은 429 오류라도 월 지출 한도에 닿은 경우에는 접근이 다시 열릴 때까지 계속 실패한다고 안내합니다. 이런 경우를 재시도로만 처리하면 알림 없이 몇 시간씩 헛돌게 됩니다.</p>
+    <div class="callout"><p><strong>한 줄 정리:</strong> 재시도는 <strong>시간이 해결해 줄 오류</strong>에만 씁니다. 사람이 고쳐야 하는 오류를 재시도하면 시간만 버립니다.</p></div>
+
+    <h2 id="retry">재시도 설계: 간격과 횟수</h2>
+    <p>재시도는 바로 다시 하는 것보다 <strong>간격을 점점 늘려 가며</strong> 하는 것이 좋습니다. 상대 서비스가 장애 중이라면 1초마다 두드려 봐야 소용없고, 오히려 사용량 한도에 더 빨리 걸립니다. 이렇게 간격을 늘려 가는 방식을 <strong>지수 백오프(exponential backoff)</strong>라고 부릅니다.</p>
+    <p>Make는 연결 오류나 시간 초과가 나면 이 방식으로 자동 재실행합니다. 도움말에 따르면 미완료 실행 저장을 켜지 않은 경우 1분, 2분, 5분, 10분, 1시간, 3시간, 12시간, 24시간 간격으로 다시 시도합니다. 작은 단체의 자동화라면 다음 정도로 시작하면 무난합니다.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col">업무 성격</th><th scope="col">재시도 예시</th><th scope="col">다 실패하면</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">급하지 않음 (문의 분류, 시트 기록)</th><td>1분 → 5분 → 30분, 3회</td><td>담당자 메일로 알림</td></tr>
+          <tr><th scope="row">시간이 중요함 (예약 확인, 공연 당일 안내)</th><td>30초 → 2분, 2회</td><td>메신저로 즉시 알림, 수동 처리</td></tr>
+          <tr><th scope="row">한 번만 일어나야 함 (결제, 발송)</th><td>자동 재시도 전에 이미 처리됐는지 확인</td><td>사람이 확인 후 처리</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="double">재시도할 때 조심할 것: 두 번 보내기</h2>
+    <p>재시도의 가장 흔한 사고는 <strong>같은 일을 두 번 하는 것</strong>입니다. 메일 발송 단계에서 “시간 초과” 오류가 났는데, 사실 메일은 이미 나간 뒤였을 수 있습니다. 이때 무작정 다시 보내면 관객은 같은 안내 메일을 두 통 받습니다. 문자, 결제, 예약 등록이라면 더 곤란합니다.</p>
+    <p>막는 방법은 단순합니다.</p>
+    <ol>
+      <li><strong>처리 기록을 남깁니다.</strong> 문의 번호나 예약 번호마다 “발송 완료” 같은 표시를 시트나 데이터베이스에 적어 둡니다.</li>
+      <li><strong>다시 하기 전에 기록을 봅니다.</strong> 이미 “완료”라면 건너뜁니다.</li>
+      <li><strong>되돌리기 어려운 단계는 맨 뒤에 둡니다.</strong> 분류, 요약, 초안 작성처럼 다시 해도 괜찮은 단계를 앞에, 발송·결제처럼 한 번만 해야 하는 단계를 마지막에 둡니다.</li>
+    </ol>
+    <p>되돌릴 수 없는 일을 자동화에 얼마나 맡길지는 <a href="https://www.thejmstudio.co.kr/deep-ai/ai-agent-autonomy.html">AI 에이전트에게 어디까지 맡길까 글</a>의 기준이 그대로 적용됩니다.</p>
+
+    <h2 id="alert">알림 설계: 누구에게, 무엇을</h2>
+    <p>알림은 많다고 좋은 것이 아닙니다. 하루에 오류 알림이 스무 통씩 오면 사람들은 금방 안 읽게 되고, 정말 중요한 알림도 묻힙니다. 다음 네 가지를 정해 두세요.</p>
+    <div class="defs">
+      <div class="def a"><span class="ic">1</span><div><h3>누가 받나</h3><p>“전체 단톡방”이 아니라 고칠 수 있는 사람 한 명과 대신 볼 사람 한 명을 정합니다. 받는 사람이 정해지지 않은 알림은 아무도 처리하지 않습니다.</p></div></div>
+      <div class="def a"><span class="ic">2</span><div><h3>어디로 받나</h3><p>급한 것은 메신저, 급하지 않은 것은 메일이나 하루 한 번 요약으로 나눕니다. 공연 당일 안내 실패와 시트 기록 실패는 같은 무게가 아닙니다.</p></div></div>
+      <div class="def a"><span class="ic">3</span><div><h3>무엇을 담나</h3><p>어떤 자동화의 어느 단계가, 언제, 어떤 건(문의 번호 등)에서, 무슨 오류로 멈췄는지, 그리고 실행 기록을 바로 열 수 있는 링크를 담습니다.</p></div></div>
+      <div class="def a"><span class="ic">4</span><div><h3>무엇을 하면 되나</h3><p>“로그인 다시 연결하기”, “해당 문의는 직접 답장하기”처럼 받은 사람이 할 일을 한 줄 적어 두면, 만든 사람이 아니어도 처리할 수 있습니다.</p></div></div>
+    </div>
+    <p class="code-label">오류 알림 메시지 예시</p>
+<pre class="code"><span class="c">[자동화 오류] 문의 메일 분류</span>
+<span class="k">단계:</span> 3. AI 분류·요약
+<span class="k">시각:</span> 12월 10일 14:32 (3회 재시도 후 실패)
+<span class="k">대상:</span> 문의 메일 “대관 문의드립니다” (보낸 사람 kim@…)
+<span class="k">오류:</span> 인증 실패 — AI 서비스 연결 키 만료
+<span class="k">할 일:</span> 연결 설정에서 키를 새로 등록 → 실행 기록에서 다시 실행
+<span class="k">기록 보기:</span> (실행 기록 링크)</pre>
+    <p>알림에 메일 본문 전체나 연락처를 그대로 넣지 않도록 주의하세요. 알림이 가는 메신저 방에 그 정보를 봐도 되는 사람만 있는지도 확인해야 합니다.</p>
+
+    <h2 id="silent">조용히 멈추는 자동화 잡아내기</h2>
+    <p>오류 알림은 자동화가 <strong>실행됐다가 실패했을 때</strong>만 옵니다. 그런데 더 흔하고 위험한 경우는 <strong>아예 실행되지 않는 것</strong>입니다. 메일함 연결이 풀려 새 메일을 못 보거나, 홈페이지 문의 폼과의 연결이 끊기면 오류도 없이 조용합니다. 담당자는 “요즘 문의가 없네”라고 생각할 뿐입니다.</p>
+    <p>이것을 잡는 방법은 <strong>“일한 흔적”을 확인하는 것</strong>입니다.</p>
+    <ul>
+      <li><strong>하루 요약 보내기:</strong> 매일 아침 “어제 처리 12건, 실패 0건”을 보냅니다. 이 메시지가 안 오거나 0건이 며칠 이어지면 이상 신호입니다.</li>
+      <li><strong>0건 경고:</strong> 평소 하루 몇 건씩 들어오는 일이 24시간 동안 0건이면 알림을 보냅니다.</li>
+      <li><strong>시험 문의 보내기:</strong> 한 달에 한 번 실제 문의 폼으로 시험 문의를 넣어 끝까지 처리되는지 봅니다.</li>
+    </ul>
+    <div class="callout"><p><strong>한 줄 정리:</strong> “오류 알림이 없다”는 “잘 돌고 있다”는 뜻이 아닙니다. <strong>잘 돌고 있다는 신호를 따로 받아야</strong> 합니다.</p></div>
+
+    <h2 id="tools">n8n, Make, Zapier에서는</h2>
+    <p>세 도구 모두 기본 장치를 갖추고 있습니다. 이름만 다를 뿐 하는 일은 비슷합니다. 도구별 차이는 <a href="https://www.thejmstudio.co.kr/deep-ai/n8n-make-zapier.html">n8n, Make, Zapier 비교 글</a>에 정리했습니다.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col">도구</th><th scope="col">재시도</th><th scope="col">실패 처리·알림</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">n8n</th><td>단계(노드)마다 <strong>Retry On Fail</strong> 설정</td><td>단계별 On Error 설정(멈춤, 계속, 오류 경로로 보내기), 실패 시 실행되는 <strong>오류 워크플로</strong>(Error Trigger로 시작)에서 메일·메신저 알림</td></tr>
+          <tr><th scope="row">Make</th><td>연결 오류·시간 초과 시 지수 백오프로 자동 재실행, <strong>Retry</strong> 오류 처리기</td><td>Skip, Resume, Commit, Rollback 등 오류 처리기, 미완료 실행을 저장해 나중에 다시 처리</td></tr>
+          <tr><th scope="row">Zapier</th><td>오류 난 실행을 다시 실행(Replay), <strong>자동 재실행(Autoreplay)</strong> 설정</td><td>실행 기록에서 오류 확인, 오류 알림 메일</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>도구가 무엇이든 <strong>기본값 그대로 두지 말고</strong>, 위의 “재시도할 오류와 알릴 오류”, “누구에게 알릴지”를 정해 설정에 반영하는 것이 핵심입니다. 메뉴 이름과 제공 범위는 요금제와 버전에 따라 다를 수 있으니 각 도구의 최신 도움말을 확인하세요.</p>
+
+    <h2 id="check">체크리스트</h2>
+    <ul class="checklist">
+      <li>자동화마다 오류 알림을 받는 사람(담당자와 대신 볼 사람)이 정해져 있다</li>
+      <li>연결 끊김·시간 초과는 간격을 늘려 가며 자동 재시도한다</li>
+      <li>로그인 만료·권한 오류·한도 도달은 재시도 없이 바로 알린다</li>
+      <li>발송·결제처럼 한 번만 해야 하는 단계는 처리 기록을 보고 중복을 막는다</li>
+      <li>알림에 단계, 대상, 오류 내용, 할 일, 실행 기록 링크가 들어 있다</li>
+      <li>하루 요약이나 0건 경고로 조용히 멈춘 자동화를 알아챌 수 있다</li>
+      <li>연결 계정의 비밀번호를 바꿀 때 자동화 연결도 다시 확인한다</li>
+    </ul>
+
+    <h2 id="faq">자주 묻는 질문</h2>
+    <div class="p-faq">
+      <details><summary>재시도는 몇 번이 적당한가요?</summary><p>정답은 없지만, 급하지 않은 업무는 간격을 늘려 가며 3회 정도, 시간이 중요한 업무는 짧게 2회 정도 시도한 뒤 사람에게 알리는 것으로 시작하면 무난합니다. 실행 기록을 보며 실제로 몇 번째에 풀리는지 확인해 조정하세요.</p></details>
+      <details><summary>오류 알림이 너무 많이 와요. 어떻게 줄이나요?</summary><p>기다리면 풀리는 오류는 재시도를 다 실패했을 때만 알리고, 급하지 않은 알림은 하루 한 번 요약으로 묶으세요. 같은 원인의 알림이 반복되면 원인을 고치는 것이 먼저입니다. 알림이 많으면 중요한 알림이 묻힙니다.</p></details>
+      <details><summary>자동화를 만든 사람이 없을 때 오류가 나면 어떻게 하나요?</summary><p>알림에 “할 일”을 한 줄 적어 두고, 자주 생기는 오류별 대처 방법을 짧은 문서로 남겨 두세요. 로그인 다시 연결하기, 실패한 건 직접 처리하기 정도는 만든 사람이 아니어도 할 수 있게 해 두는 것이 좋습니다.</p></details>
+      <details><summary>AI 단계에서 오류가 나면 무엇을 확인하나요?</summary><p>먼저 오류가 사용량 한도, 인증 만료, 입력 내용 문제 중 무엇인지 봅니다. 짧은 시간 사용량 초과는 기다리면 풀리지만, 월 사용 한도나 결제 문제는 관리 화면에서 해결해야 합니다. AI 서비스의 상태 페이지에서 장애 공지가 있는지도 확인하세요.</p></details>
+    </div>]]></content:encoded>
+  </item>
   <item>
    <title>챗봇이 답을 못 할 때: 사람에게 넘기는 설계</title>
    <link>https://www.thejmstudio.co.kr/deep-ai/chatbot-human-handoff.html</link>

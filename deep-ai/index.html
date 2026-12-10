@@ -48,6 +48,12 @@
    "blogPost": [
     {
      "@type": "BlogPosting",
+     "headline": "자동화가 멈췄을 때: 오류 알림과 재시도 설계",
+     "url": "https://www.thejmstudio.co.kr/deep-ai/automation-error-retry.html",
+     "datePublished": "2026-12-10"
+    },
+    {
+     "@type": "BlogPosting",
      "headline": "챗봇이 답을 못 할 때: 사람에게 넘기는 설계",
      "url": "https://www.thejmstudio.co.kr/deep-ai/chatbot-human-handoff.html",
      "datePublished": "2026-12-09"
@@ -243,22 +249,28 @@
   </section>
 
   <nav class="b-tabs" aria-label="주제별 보기">
-    <a href="#all" data-cat="all" aria-current="true">전체 <span>26</span></a>
+    <a href="#all" data-cat="all" aria-current="true">전체 <span>27</span></a>
     <a href="#chat" data-cat="chat" aria-current="false">AI 챗봇·RAG <span>8</span></a>
-    <a href="#auto" data-cat="auto" aria-current="false">에이전트·자동화 <span>8</span></a>
+    <a href="#auto" data-cat="auto" aria-current="false">에이전트·자동화 <span>9</span></a>
     <a href="#seo" data-cat="seo" aria-current="false">검색 노출 <span>6</span></a>
     <a href="#ops" data-cat="ops" aria-current="false">홈페이지 운영 <span>4</span></a>
   </nav>
 
   <section class="b-list" aria-label="글 목록">
     <!-- 새 글은 이 목록 맨 위에 카드를 추가합니다 -->
-    <a class="b-card reveal" data-cat="chat" href="/deep-ai/chatbot-human-handoff.html">
+    <a class="b-card reveal" data-cat="auto" href="/deep-ai/automation-error-retry.html">
+      <div class="meta"><span class="topic">에이전트·자동화</span><span class="chip">도입 가이드</span><time datetime="2026-12-10">2026.12.10</time><span>읽는 시간 8분</span></div>
+      <h2>자동화가 멈췄을 때: 오류 알림과 재시도 설계</h2>
+      <p>자동화는 멈췄을 때 알아채고 되살리는 설계가 중요합니다. 오류 구분, 간격을 늘려 가는 재시도, 중복 발송 막기, 알림 설계, 조용히 멈춘 자동화 잡기, 도구별 오류 처리 기능을 정리했습니다.</p>
+      <span class="more grad">글 읽기 →</span>
+    </a>
+    <a class="b-card reveal" data-cat="chat" data-d="1" href="/deep-ai/chatbot-human-handoff.html">
       <div class="meta"><span class="topic">AI 챗봇·RAG</span><span class="chip">도입 가이드</span><time datetime="2026-12-09">2026.12.09</time><span>읽는 시간 8분</span></div>
       <h2>챗봇이 답을 못 할 때: 사람에게 넘기는 설계</h2>
       <p>챗봇이 한 말은 운영하는 단체가 한 말이 됩니다. 사람에게 넘겨야 할 다섯 가지 신호, 넘기는 세 가지 방법, 인계 메모에 담을 것, 넘긴 뒤 할 일을 정리했습니다.</p>
       <span class="more grad">글 읽기 →</span>
     </a>
-    <a class="b-card reveal" data-cat="seo" data-d="1" href="/deep-ai/what-is-llms-txt.html">
+    <a class="b-card reveal" data-cat="seo" data-d="2" href="/deep-ai/what-is-llms-txt.html">
       <div class="meta"><span class="topic">검색 노출</span><span class="chip">개념 정리</span><time datetime="2026-12-08">2026.12.08</time><span>읽는 시간 7분</span></div>
       <h2>llms.txt란? AI에게 사이트를 소개하는 파일</h2>
       <p>llms.txt는 사이트 소개와 꼭 읽을 페이지 목록을 AI가 읽기 쉽게 정리한 파일입니다. robots.txt·sitemap.xml과의 차이, 형식과 예시, 구글 검색의 공식 입장, 만들 때 지킬 점을 정리했습니다.</p>

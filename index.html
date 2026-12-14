@@ -758,6 +758,12 @@ body[data-style="ribbon"]{
   background:var(--paper);
 }
 body[data-style="ribbon"] ::selection{background:var(--accent);color:#fff}
+/* book viewer: dark info panel so light theme text stays readable */
+body[data-style="ribbon"] .book-page{background:linear-gradient(160deg,var(--card-2) 0%,var(--card) 100%);border:1px solid var(--line)}
+body[data-style="ribbon"] .book-info h3{color:var(--head)}
+body[data-style="ribbon"] .book-info .k-eyebrow,body[data-style="ribbon"] .book-info .k-cat{color:#a9a5b8}
+body[data-style="ribbon"] .book-info .k-appeal{color:#cfcbdb}
+body[data-style="ribbon"] .book-info .k-visit a{color:var(--ink)}
 /* hero video */
 .hero{isolation:isolate}
 .hero-media{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#000 url(/media/ribbon-poster.jpg) center 62%/cover no-repeat}

@@ -6,7 +6,143 @@
   <atom:link href="https://www.thejmstudio.co.kr/deep-ai/rss.xml" rel="self" type="application/rss+xml" />
   <description>AI 에이전트, RAG, 워크플로 자동화, 검색 노출까지. 도입을 고민할 때 알아야 할 개념을 쉬운 말로 정리하는 JM Studio의 블로그입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Mon, 14 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+   <title>영문 홈페이지, 자동 번역이면 충분할까?</title>
+   <link>https://www.thejmstudio.co.kr/deep-ai/multilingual-website.html</link>
+   <guid isPermaLink="true">https://www.thejmstudio.co.kr/deep-ai/multilingual-website.html</guid>
+   <pubDate>Wed, 16 Dec 2026 09:00:00 +0900</pubDate>
+   <description>영문 홈페이지가 필요한 경우와 만드는 방법 세 가지, 자동 번역에서 사람이 꼭 확인할 부분, 먼저 옮길 페이지, 언어별 주소 구성과 hreflang 설정법, 자주 하는 실수를 정리했습니다.</description>
+   <content:encoded><![CDATA[<aside class="summary">
+      <span class="eyebrow">세 줄 요약</span>
+      <ul>
+        <li>자동 번역은 <strong>초안</strong>으로는 쓸 만하지만, 이름·작품명·가격·조건처럼 틀리면 곤란한 부분은 사람이 확인해야 합니다.</li>
+        <li>모든 페이지를 옮길 필요는 없습니다. <strong>소개, 대표 작업, 문의</strong>부터 영문으로 만드세요.</li>
+        <li>영어 검색에도 나오게 하려면 <strong>언어마다 주소를 따로</strong> 두고, hreflang으로 서로 연결합니다.</li>
+      </ul>
+    </aside>
+
+    <h2 id="need">영문 페이지가 필요한 경우</h2>
+    <p>먼저 “누가 영어로 읽을까?”를 물어보세요. 읽을 사람이 떠오르지 않는다면 한국어 페이지를 다듬는 편이 낫습니다. 다음 중 하나라도 해당한다면 만들 이유가 분명합니다.</p>
+    <ul>
+      <li>해외 갤러리, 페스티벌, 레지던시에 지원하거나 초청을 받는다</li>
+      <li>해외 고객이나 거래처가 계약 전에 홈페이지를 확인한다</li>
+      <li>한국에 사는 외국인이나 여행객이 손님으로 온다</li>
+      <li>영어로 된 문의 메일을 이미 받고 있다</li>
+    </ul>
+
+    <h2 id="ways">만드는 방법 세 가지</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col">방법</th><th scope="col">좋은 점</th><th scope="col">아쉬운 점</th><th scope="col">맞는 경우</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">방문자의 브라우저 번역에 맡기기</th><td>따로 할 일이 없음</td><td>표현을 고칠 수 없고, 이미지 속 글자는 대개 그대로 남음</td><td>영어 방문자가 드물 때</td></tr>
+          <tr><th scope="row">AI로 번역하고 사람이 다듬기</th><td>빠르고, 문장을 직접 관리할 수 있음</td><td>검수할 사람과 시간이 필요함</td><td>작은 홈페이지 대부분</td></tr>
+          <tr><th scope="row">전문 번역가에게 맡기기</th><td>뉘앙스와 업계 표현까지 맞출 수 있음</td><td>비용과 일정이 더 듦</td><td>작가 노트, 계약 조건, 브랜드 문구</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>하나만 고를 필요는 없습니다. 안내문은 AI 초안을 다듬어 쓰고, 작가 노트나 대표 문구만 번역가에게 맡기는 식으로 섞어도 됩니다.</p>
+    <div class="callout"><p><strong>한 줄 정리:</strong> 자동 번역이냐 아니냐보다 <strong>공개하기 전에 사람이 읽었느냐</strong>가 중요합니다.</p></div>
+
+    <h2 id="first">무엇부터 옮길까</h2>
+    <p>한국어 페이지를 전부 옮기면 고칠 때마다 일이 두 배가 됩니다. 영어로 읽을 사람이 결정을 내리는 데 필요한 것부터 시작하세요.</p>
+    <ol>
+      <li><strong>소개:</strong> 누구이고 무엇을 하는지 두세 문장</li>
+      <li><strong>대표 작업이나 서비스:</strong> 전부가 아니라 보여 주고 싶은 것 몇 개</li>
+      <li><strong>이력이나 실적:</strong> 전시, 공연, 수상, 거래 사례</li>
+      <li><strong>문의:</strong> 이메일 주소, 답변할 수 있는 언어, 시차를 고려한 답변 시간</li>
+    </ol>
+    <p>공지나 블로그처럼 자주 바뀌는 글은 나중으로 미뤄도 됩니다. 예술인이라면 <a href="https://www.thejmstudio.co.kr/deep-ai/artist-portfolio-website.html">예술인 포트폴리오 홈페이지 글</a>에서 어떤 정보가 필요한지 먼저 확인해 보세요.</p>
+
+    <h2 id="human">사람이 꼭 확인할 부분</h2>
+    <p>번역문은 매끄러워 보여도 사실이 틀릴 수 있습니다. 전체를 똑같은 힘으로 보기보다, 틀리면 곤란한 곳부터 봅니다.</p>
+    <div class="defs">
+      <div class="def a"><span class="ic">1</span><div><h3>이름과 고유명사</h3><p>사람, 단체, 장소, 작품 이름입니다. 여권, SNS, 도록에 쓰는 표기와 같은지 확인합니다.</p></div></div>
+      <div class="def a"><span class="ic">2</span><div><h3>숫자와 조건</h3><p>가격, 통화, 날짜, 크기, 환불 조건입니다. 04/05처럼 나라마다 다르게 읽는 날짜는 5 April 2026처럼 월을 글자로 적습니다.</p></div></div>
+      <div class="def a"><span class="ic">3</span><div><h3>업계 용어</h3><p>재료, 기법, 직함, 장르처럼 그 분야에서 쓰는 말이 따로 있는 표현입니다.</p></div></div>
+      <div class="def a"><span class="ic">4</span><div><h3>첫 화면 문구와 버튼</h3><p>짧은 문구일수록 직역이 어색합니다. 뜻을 옮기기보다 영어로 새로 쓴다고 생각하세요.</p></div></div>
+    </div>
+    <p>AI에게 번역을 맡길 때는 지켜야 할 표기를 함께 알려 주세요. 매번 같은 표기가 나오고 검수도 쉬워집니다.</p>
+    <p class="code-label">번역 요청 예시 (가상의 도예 공방)</p>
+<pre class="code"><span class="k">아래 소개문을 영어로 번역해 주세요.</span>
+
+<span class="s">읽는 사람</span>   해외 갤러리 담당자
+<span class="s">말투</span>       담백하게, 과장된 형용사 없이
+<span class="s">고정 표기</span>   달빛공방 = Dalbit Studio
+           분청 = buncheong
+<span class="s">지킬 것</span>     숫자, 연도, 작품명은 바꾸지 않기
+           원문에 없는 내용은 더하지 않기
+
+<span class="c">뜻이 모호한 문장은 추측하지 말고 따로 표시해 주세요.</span></pre>
+
+    <h2 id="url">주소는 언어마다 따로</h2>
+    <p>버튼을 누르면 같은 주소에서 글자만 영어로 바뀌는 홈페이지가 많습니다. 이미 홈페이지를 아는 방문자에게는 편한 방식입니다. 하지만 영어 검색으로 새 방문자를 만나고 싶다면 이야기가 다릅니다.</p>
+    <p>구글은 쿠키나 브라우저 설정으로 언어를 바꾸기보다 <strong>언어 버전마다 다른 URL을 쓰라고 권장</strong>합니다. 언어 설정에 따라 내용을 바꾸면 구글이 모든 버전을 찾아 수집하지 못할 수 있다고도 설명합니다.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col">주소 방식</th><th scope="col">예</th><th scope="col">특징</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">하위 폴더</th><td>example.com/en/</td><td>설정이 쉽고 한곳에서 관리. 작은 홈페이지에 무난함</td></tr>
+          <tr><th scope="row">하위 도메인</th><td>en.example.com</td><td>언어별로 사이트를 나눠 운영하기 쉬움</td></tr>
+          <tr><th scope="row">국가 도메인</th><td>example.de</td><td>대상 국가가 분명하지만 비용과 관리 부담이 큼</td></tr>
+          <tr><th scope="row">주소 뒤 매개변수</th><td>example.com?loc=en</td><td>구글이 권장하지 않는 방식</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>접속한 나라나 언어를 짐작해 자동으로 다른 언어 페이지로 보내는 것도 피하는 편이 좋습니다. 방문자와 검색엔진이 다른 버전을 보지 못할 수 있기 때문입니다. 대신 <strong>눈에 잘 띄는 언어 링크</strong>를 두고 직접 고르게 하세요.</p>
+
+    <h2 id="hreflang">hreflang으로 연결하기</h2>
+    <p>hreflang은 “이 페이지의 영어판은 저기 있습니다”라고 검색엔진에 알려 주는 표시입니다. 한국어 소개와 영어 소개가 있다면 <strong>두 페이지 모두에</strong> 아래 묶음을 똑같이 넣습니다.</p>
+    <p class="code-label">두 페이지의 &lt;head&gt;에 똑같이 넣는 코드</p>
+<pre class="code"><span class="k">&lt;link</span> rel="alternate" hreflang=<span class="s">"ko"</span> href="https://example.com/about" <span class="k">/&gt;</span>
+<span class="k">&lt;link</span> rel="alternate" hreflang=<span class="s">"en"</span> href="https://example.com/en/about" <span class="k">/&gt;</span>
+<span class="k">&lt;link</span> rel="alternate" hreflang=<span class="s">"x-default"</span> href="https://example.com/en/about" <span class="k">/&gt;</span></pre>
+    <ul>
+      <li><strong>자기 자신도 포함합니다.</strong> 각 페이지는 다른 언어판뿐 아니라 자기 주소도 적습니다.</li>
+      <li><strong>서로 가리켜야 합니다.</strong> 한쪽에만 넣으면 표시가 무시될 수 있습니다.</li>
+      <li><strong>https://부터 전체 주소를 씁니다.</strong> /en/about처럼 줄여 쓰지 않습니다.</li>
+      <li><strong>언어 코드를 씁니다.</strong> 한국어는 나라 코드 kr이 아니라 ko입니다.</li>
+      <li><strong>x-default는 선택입니다.</strong> 맞는 언어가 없는 방문자에게 보여 줄 기본 페이지를 정할 때 씁니다.</li>
+    </ul>
+    <p>같은 내용을 사이트맵에 적는 방법도 있습니다. 구글은 어느 방법이든 똑같이 취급하므로 관리하기 쉬운 하나만 고르면 됩니다. 사이트맵이 낯설다면 <a href="https://www.thejmstudio.co.kr/deep-ai/sitemap-vs-rss.html">사이트맵과 RSS 글</a>을 먼저 읽어 보세요.</p>
+    <div class="callout"><p><strong>알아 두세요:</strong> hreflang은 알맞은 언어판을 연결해 주는 표시입니다. 구글은 페이지의 언어를 hreflang이나 lang 속성이 아니라 <strong>화면에 보이는 본문</strong>으로 판단합니다.</p></div>
+
+    <h2 id="mistakes">자주 하는 실수</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col">실수</th><th scope="col">바꾸는 법</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">메뉴만 영어이고 본문은 한국어</th><td>페이지 수를 줄이더라도 본문까지 영어로</td></tr>
+          <tr><th scope="row">한 페이지에 한국어와 영어를 나란히</th><td>언어마다 페이지를 나누고 서로 링크</td></tr>
+          <tr><th scope="row">번역한 글을 읽어 보지 않고 대량 공개</th><td>꼭 필요한 페이지만 골라 검수한 뒤 공개</td></tr>
+          <tr><th scope="row">언어 버튼이 항상 첫 화면으로 이동</th><td>보고 있던 페이지의 다른 언어판으로 연결</td></tr>
+          <tr><th scope="row">페이지 제목과 설명은 한국어 그대로</th><td>검색 결과에 보이는 title과 description도 영어로</td></tr>
+          <tr><th scope="row">한국어만 고치고 영문은 방치</th><td>가격, 일정, 연락처를 고칠 때 두 언어를 함께 확인</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="check">체크리스트</h2>
+    <ul class="checklist">
+      <li>영문 페이지를 읽을 사람이 누구인지 정했다</li>
+      <li>소개, 대표 작업, 문의를 먼저 옮겼다</li>
+      <li>이름과 작품명 표기가 SNS, 프로필과 같다</li>
+      <li>가격, 날짜, 조건을 사람이 원문과 대조했다</li>
+      <li>영문 페이지에 별도 주소가 있다</li>
+      <li>두 언어 페이지가 hreflang으로 서로를 가리킨다</li>
+      <li>페이지 제목과 설명도 영어로 썼다</li>
+      <li>영어 문의가 오면 누가 어떻게 답할지 정했다</li>
+    </ul>
+
+    <h2 id="faq">자주 묻는 질문</h2>
+    <div class="p-faq">
+      <details><summary>자동 번역으로 만든 페이지는 구글에서 불이익을 받나요?</summary><p>자동 번역을 썼다는 이유만으로 문제가 되는 것은 아닙니다. 다만 구글은 방문자에게 주는 가치가 거의 없는 페이지를 대량으로 만드는 일을 스팸 정책으로 금지하고, 긁어 온 콘텐츠를 자동 번역해 찍어 내는 것도 그 예로 듭니다. 내 콘텐츠를 필요한 만큼 옮기고 사람이 확인해 공개하세요.</p></details>
+      <details><summary>한국어와 영어 내용이 같으면 중복 콘텐츠가 되나요?</summary><p>본문까지 제대로 번역했다면 중복으로 보지 않습니다. 구글은 본문이 번역되지 않은 채 남아 있을 때만 언어별 페이지를 중복으로 본다고 설명합니다.</p></details>
+      <details><summary>언어 버튼으로 글자만 바뀌는 지금 홈페이지를 고쳐야 하나요?</summary><p>링크를 직접 보내 보여 주는 용도라면 그대로 써도 괜찮습니다. 영어 검색으로 찾아오게 하고 싶다면, 소개나 대표 작업처럼 중요한 페이지부터 영문 주소를 따로 만드는 것을 권합니다.</p></details>
+      <details><summary>영어 말고 다른 언어도 함께 만드는 게 좋을까요?</summary><p>영문부터 운영해 보고 늘리는 편이 안전합니다. 언어가 하나 늘 때마다 고칠 페이지와 답해야 할 문의도 늘어납니다. 실제로 어느 나라에서 방문하고 문의하는지 확인한 뒤 정하세요.</p></details>
+    </div>]]></content:encoded>
+  </item>
   <item>
    <title>홈페이지 개인정보 처리방침, 꼭 있어야 할까?</title>
    <link>https://www.thejmstudio.co.kr/deep-ai/website-privacy-policy.html</link>
